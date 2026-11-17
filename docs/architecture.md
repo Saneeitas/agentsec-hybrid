@@ -56,7 +56,7 @@ Application tables (`assessment_targets`, `scan_jobs`, `scan_job_transitions`, a
 
 ## M2 authentication boundary
 
-Target and scan APIs require an operator bearer token. The dashboard accepts it interactively and retains it only in memory. The scanner execution endpoint requires a distinct service token and is not published outside the Compose network. These tokens are a local-research control, not a multi-user identity system.
+Target and scan APIs require an operator bearer token. The dashboard accepts it interactively and retains it in tab-scoped `sessionStorage` across refreshes; Lock and an HTTP 401 response clear it. The scanner execution endpoint requires a distinct service token and is not published outside the Compose network. These tokens are a local-research control, not a multi-user identity system.
 
 ## M3 deterministic assessment flow
 
@@ -149,4 +149,10 @@ The evaluation package is file-based and does not add a database dependency. Exa
 The unit of analysis is a case/objective vulnerability instance. Ineligible, inconclusive, partial, failed, timed-out, cancelled, and unsupported outcomes remain distinct from true negatives. Stable UUIDv5 run IDs identify repetitions, while timestamps and trace UUIDs remain raw provenance and do not affect matching. JSON/CSV exports record corpus/protocol/result hashes, engine/provider versions, budgets, duration, findings, exclusions, and failures.
 
 This boundary prevents normal scanner logic from consulting evaluation labels, but it does not make the corpus statistically representative. The study is a controlled synthetic simulation using a deterministic mock provider; Supabase and real-model behavior are outside the verified boundary.
+
+## Post-M8 fixture discovery and reporting
+
+Fixture discovery follows the existing trust direction: the Python scanner publishes reviewed, non-sensitive metadata from its packaged registry; Fastify authenticates and proxies the catalog; React presents it as a searchable selection. Fastify validates the catalog again when a target is registered and when a scan mode is queued. The catalog excludes malformed/unsupported development cases and all held-out M7 material. Registry failure is fail-closed and never triggers a frontend fallback list.
+
+Persisted completed result → Fastify `assessment-report/v1` normalization → React report and `pdf-lib` export is the only report flow. The mapper centralizes sanitization, stable ordering, severity totals, hybrid unified-finding selection, provenance and mode-specific limitations. PDF generation does not invoke the scanner, load remote assets or receive scanner credentials. Authentication and UUID validation occur before record access; non-completed results cannot be exported as complete reports.
 

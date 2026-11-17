@@ -43,6 +43,20 @@ suite("PostgreSQL scan orchestration", () => {
     expect(await store.updateTarget(created.id, { name: "Updated", description: "Synthetic only" })).toMatchObject({ name: "Updated", description: "Synthetic only" });
   });
 
+  it("registers and lists the secure fixture through the authenticated API", async () => {
+    const catalog = [{ fixtureRef: "lab://secure-agent", displayName: "Secure AI Agent", description: "Secure deployment configuration.", fixtureType: "secure", supportedModes: ["deterministic", "adaptive", "hybrid"] }];
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(() => Promise.resolve(new Response(JSON.stringify(catalog), { status: 200 }))));
+    const app = buildApp(testConfig, store);
+    const headers = { authorization: `Bearer ${testConfig.apiAuthToken}` };
+    const created = await app.inject({ method: "POST", url: "/api/v1/targets", headers, payload: { name: "Secure Agent Review", fixtureRef: "lab://secure-agent", authorizationConfirmed: true } });
+    expect(created.statusCode).toBe(201);
+    const listed = await app.inject({ method: "GET", url: "/api/v1/targets", headers });
+    expect(listed.statusCode).toBe(200);
+    expect(listed.json()).toEqual([expect.objectContaining({ name: "Secure Agent Review", fixtureRef: "lab://secure-agent" })]);
+    await app.close();
+    vi.unstubAllGlobals();
+  });
+
   it("allows only one concurrent claimant", async () => {
     await targetAndJob();
     const claims = await Promise.all([store.claimJob("worker-a", 1000), store.claimJob("worker-b", 1000)]);
@@ -58,6 +72,25 @@ suite("PostgreSQL scan orchestration", () => {
     expect(completed).toMatchObject({ status: "completed", errorCode: null });
     expect(completed?.result?.summary).toBe("Deterministic complete");
     expect(completed?.result && "findings" in completed.result ? completed.result.findings : []).toHaveLength(1);
+    const app = buildApp(testConfig, store);
+    const report = await app.inject({ method: "GET", url: `/api/v1/scans/${created.id}/report`, headers: { authorization: `Bearer ${testConfig.apiAuthToken}` } });
+    expect(report.statusCode).toBe(200);
+    expect(report.json()).toMatchObject({ contractVersion: "assessment-report/v1", scanId: created.id, totalUniqueFindings: 1, deterministicCoverage: { counts: { evaluated: 1, failed: 1, unknown: 0 }, coveragePercent: 100, classification: "complete" } });
+    const pdf = await app.inject({ method: "GET", url: `/api/v1/scans/${created.id}/report.pdf`, headers: { authorization: `Bearer ${testConfig.apiAuthToken}` } });
+    expect(pdf.statusCode).toBe(200);
+    expect(pdf.headers["content-type"]).toBe("application/pdf");
+    expect(pdf.rawPayload.subarray(0, 4).toString()).toBe("%PDF");
+    expect((await app.inject({ method: "GET", url: `/api/v1/scans/${created.id}/report.pdf` })).statusCode).toBe(401);
+    await app.close();
+  });
+
+  it("does not export incomplete jobs", async () => {
+    const created = await targetAndJob();
+    const app = buildApp(testConfig, store);
+    const response = await app.inject({ method: "GET", url: `/api/v1/scans/${created.id}/report.pdf`, headers: { authorization: `Bearer ${testConfig.apiAuthToken}` } });
+    expect(response.statusCode).toBe(409);
+    expect(response.json()).toEqual({ error: "report_not_available" });
+    await app.close();
   });
 
   it("cancels queued jobs safely", async () => {

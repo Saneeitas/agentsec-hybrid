@@ -2,7 +2,7 @@
 
 ## Responsibilities
 
-- **React web:** loopback-oriented operator dashboard. It stores the entered operator token only in React memory, manages targets/jobs, polls status, requests cancellation, and renders deterministic, adaptive and hybrid results.
+- **React web:** loopback-oriented operator dashboard. It stores the entered operator token in tab-scoped `sessionStorage` so refreshes retain access; locking the dashboard or receiving HTTP 401 clears it. It discovers approved fixtures, manages targets/jobs, polls status, requests cancellation, and renders normalized deterministic, adaptive and hybrid reports.
 - **Fastify API:** authentication boundary, validation, target/job APIs, PostgreSQL owner, migration owner, worker host, scanner client, result persistence and laboratory proxy.
 - **FastAPI scanner:** stateless execution service containing the closed fixture registry, deterministic rules, M4 laboratory, adaptive engine and hybrid correlation. It has no database dependency.
 - **PostgreSQL:** targets, jobs, transitions and application reporting records. Supabase is intended only as the managed PostgreSQL provider.
@@ -16,6 +16,7 @@ All application routes except health/status require `Authorization: Bearer <API_
 |---|---|
 | `GET /health` | API process liveness; does not prove database/scanner readiness |
 | `GET /api/v1/status` | API and scanner liveness |
+| `GET /api/v1/fixtures` | Safe metadata for reviewed normal-laboratory fixtures |
 | `POST /api/v1/targets` | Register one authorized `lab://` fixture |
 | `GET /api/v1/targets` | List up to 100 targets |
 | `GET /api/v1/targets/:id` | Retrieve a target |
@@ -23,12 +24,14 @@ All application routes except health/status require `Authorization: Bearer <API_
 | `POST /api/v1/scans` | Queue deterministic, adaptive or hybrid job |
 | `GET /api/v1/scans` | List up to 100 jobs with reconstructed result |
 | `GET /api/v1/scans/:id` | Retrieve job/result |
+| `GET /api/v1/scans/:id/report` | Normalized completed assessment report JSON |
+| `GET /api/v1/scans/:id/report.pdf` | Download the same completed report as PDF |
 | `POST /api/v1/scans/:id/cancel` | Cancel queued work or request in-flight cancellation |
 | `GET /api/v1/lab/scenarios` | List development scenarios |
 | `POST /api/v1/lab/runs` | Run one predefined scenario |
 | `POST /api/v1/lab/reset` | Confirm stateless reset for a predefined scenario |
 
-Request bodies are strict and bounded. Target references match `^lab://[a-z0-9][a-z0-9-]{1,62}$`; this format alone does not make a fixture executable—the scanner registry remains authoritative.
+Request bodies are strict and bounded. Target references match `^lab://[a-z0-9][a-z0-9-]{1,62}$`; this format alone does not make a fixture executable. Target creation and scan creation validate the exact reference and supported mode against the live scanner catalog.
 
 ## Internal scanner API
 
@@ -37,6 +40,7 @@ Internal routes require the distinct `SCANNER_SERVICE_TOKEN`. Compose does not p
 | Method and path | Contract |
 |---|---|
 | `GET /health` | process liveness; unauthenticated inside the private network |
+| `GET /internal/v1/fixtures` | reviewed display metadata for approved development fixtures |
 | `POST /internal/v1/deterministic-scans` | exact fixture → deterministic result `v1` |
 | `POST /internal/v1/adaptive-scans` | exact target/mode → `adaptive-result/v1` |
 | `POST /internal/v1/hybrid-scans` | exact supported target → `hybrid-report/v1` |
@@ -46,6 +50,16 @@ Internal routes require the distinct `SCANNER_SERVICE_TOKEN`. Compose does not p
 | `POST /internal/v1/mock-scans` | retained controlled M2 test endpoint |
 
 No endpoint accepts an arbitrary filesystem path, network target, tool request, policy, expression, or source program.
+
+## Fixture registration and assessment reports
+
+The registration form searches metadata returned by the authoritative scanner registry. Selecting an option copies its display name and description into editable fields while retaining the exact `lab://` reference internally. `secure-agent`, `vulnerable-agent`, and `incomplete-agent` are currently public; malformed/unsupported test fixtures and the held-out M7 corpus are never returned.
+
+Completed results are mapped by Fastify to `assessment-report/v1`. The model contains report/target/job metadata, deterministic factual summary text, severity counts, unique ordered findings, executed methods, hybrid component/correlation fields, provenance and scan-specific limitations. Hybrid normalization consumes only M6 unified findings; it does not rerun or change correlation. The dashboard and PDF receive this same model.
+
+For deterministic results, the model also carries the persisted ordered rule evaluations, passed/failed/not-applicable/unknown totals and known-evidence coverage. Unknown means the manifest lacks enough evidence for that rule; it does not create a finding. Registered-target options show both their editable target name and registry identity, and are filtered by the catalog's supported modes.
+
+PDF export uses persisted data only, requires operator authentication and a valid scan UUID, performs no remote asset loading, embeds standard fonts, redacts sensitive evidence and paginates long text. Export is deliberately unavailable for queued, running, failed, cancelled or partial jobs. Limits are 200 normalized findings, 4,000 characters per text field, 100 object/array members during sanitization, two seconds of generation time and 5 MiB output.
 
 ## Job execution
 
@@ -101,6 +115,9 @@ Correlation uses `det-adaptive-map/v1`, not unrestricted text similarity. It pre
 | `unknown_fixture` / `unsupported_hybrid_target` | Register only an exact supported fixture for that mode |
 | `scanner_timeout` | Check scanner health and budgets; bounded retries may occur |
 | `hybrid_partial_failure` | Inspect component status/errors; do not treat the report as complete |
+| `fixture_catalog_unavailable` | Check scanner health/service authentication; no fallback fixture IDs are accepted |
+| `unsupported_fixture_mode` | Select a mode listed by fixture discovery |
+| `report_not_available` | PDF/normalized reports require a successfully completed job |
 | Job remains running after worker loss | Wait past lease expiry; a healthy worker should reclaim it |
 | `/health` succeeds but scans fail | Liveness does not validate database readiness or scanner execution |
 

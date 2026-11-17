@@ -362,3 +362,64 @@ The project is complete as an isolated academic prototype using synthetic fixtur
 
 Supervisor/final review. Resolve documented deployment and research blockers before expanding scope; no further milestone or production action is authorized.
 
+## 2026-10-22 — Post-M8 fixture selection and professional reports
+
+### Implemented
+
+- Added reviewed display metadata to the authoritative packaged Python fixture registry and authenticated `GET /internal/v1/fixtures`; only secure, vulnerable and incomplete normal-laboratory fixtures are exposed. Malformed, unsupported and held-out M7 entries remain excluded.
+- Added authenticated Fastify `GET /api/v1/fixtures`. Target registration now requires an exact live-catalog match, and scan creation validates that the selected fixture supports the requested mode. Catalog failure is fail-closed.
+- Replaced manual fixture typing with a searchable, keyboard-accessible catalog selection. Selection fills an editable target name and description, retains the exact identifier, displays type/modes, preserves authorization confirmation, and implements loading, empty, error and retry states.
+- Added versioned `assessment-report/v1` normalization from persisted completed results. It centralizes deterministic factual summaries, severity totals, stable ordering, evidence redaction, method/limitation text and hybrid provenance. Hybrid reports count only M6 unified findings.
+- Added reusable responsive React report sections for header/metadata, executive summary, severity overview, expandable findings, hybrid component/correlation details, methodology and limitations.
+- Added disabled/loading states to registration, scan queueing, cancellation and PDF-download CTAs, plus dismissible accessible success/error alerts so every mutation reports its outcome.
+- Retained the operator token in tab-scoped `sessionStorage` across page refreshes; explicit Lock and HTTP 401 clear the stored token.
+- Added authenticated JSON report and server PDF routes. `pdf-lib` uses embedded fonts/no remote assets, pagination/page numbers, bounded text/findings, 5 MiB output and a two-second generation budget. Non-completed and partial jobs are not exportable as complete reports.
+- Added ADR-0009 and updated the README, architecture and technical reference. No M7 protocol, corpus, run manifest or final result was changed.
+
+### Verification executed
+
+- `.venv/bin/python -m pytest services/scanner/tests -q` — 62 passed; one upstream Starlette/AnyIO deprecation warning.
+- `.venv/bin/ruff check services/scanner` — passed.
+- `npm run typecheck --workspaces --if-present` — passed for API, web and contracts.
+- `npm test --workspaces --if-present` — 15 API unit and 5 dashboard tests passed; report tests cover ordering, counts, hybrid deduplication/provenance, redaction and multi-page PDF parsing. The 18 database tests remained opt-in in this command.
+- Disposable PostgreSQL 16 migrations plus `npm run test:integration --workspace=@asf/api` — 18 passed, including authenticated JSON/PDF persistence output and incomplete-job rejection.
+- `npm run build` — API and production dashboard builds passed.
+- `npm audit --audit-level=high` — zero known vulnerabilities.
+- `docker compose config --quiet` and fresh scanner/API/web image builds passed; all three containers reached their configured health checks.
+- Disposable containerized end-to-end workflow passed for one deterministic report (8 unique findings, 9,575-byte PDF), adaptive mock report (1 finding, 5,175-byte PDF), and hybrid report (8 unified findings, 12,395-byte PDF). Registry discovery returned exactly the three approved public fixture identifiers.
+- Frozen corpus/protocol hashes remained `fd914d995c090140d88dcf4e8b5119f55402eda216953526c8309901096f177d` and `a1344722eb8e08ba56e5ac8b58145527982d2f5a6fce6449c9867ca7bc01bdf8`; the ten final-artifact hashes also matched the M8 record.
+
+### Limitations
+
+- PDF export is intentionally completed-job-only; failed, cancelled, queued, running and partial results retain their original JSON evidence but return `409 report_not_available` for normalized/PDF export.
+- In-process PDF generation is bounded for the academic prototype and is not a production document service. It uses standard embedded fonts and replaces unsupported glyphs safely.
+- The three report regressions used the deterministic mock provider and disposable local PostgreSQL. They do not validate real-model behavior or hosted Supabase connectivity/migrations.
+- Shared-token identity, production rate limiting, retention policy, independent penetration testing and the other M8 deployment blockers remain unchanged.
+
+### Review boundary
+
+This enhancement changed usability and presentation only. It introduced no detection rules, provider behavior, production deployment or M7 research changes. Stop for review.
+
+## 2026-10-22 — Target visibility and incomplete assessment reporting
+
+### Investigation and fixes
+
+- Confirmed `lab://secure-agent` exists in the approved Python registry and authenticated discovery API with deterministic/adaptive/hybrid support.
+- Confirmed the active PostgreSQL target list already contained that fixture under the editable target name `Adaptive cancel`; it was not missing or filtered. The dropdown showed only target names, which obscured its secure fixture identity.
+- Create Scan now shows target name, registry display name and exact fixture reference. It filters registered targets by selected scan mode and presents an actionable message when none are compatible.
+- Registration now identifies an already-registered fixture and its custom target name instead of allowing a duplicate attempt. No fixture is auto-registered.
+- Extended `assessment-report/v1` with persisted deterministic rule evaluations, actual outcome counts, known-evidence coverage and complete/limited coverage classification.
+- Dashboard and PDF now show passed, failed, not-applicable and unknown totals, per-rule outcome/rationale and explicit insufficient-evidence language. Unknown evaluations remain non-findings and DET rule predicates were unchanged.
+
+### Verification executed
+
+- Python full suite: 63 passed; Ruff passed; the existing upstream Starlette/AnyIO warning remains.
+- TypeScript checks passed for API, dashboard and contracts.
+- API unit tests: 16 passed; dashboard tests: 9 passed.
+- Disposable PostgreSQL 16 migrations and API integration: 19 passed, including secure fixture registration/listing and normalized persisted coverage.
+- Production API/dashboard builds and `npm audit` passed with zero known vulnerabilities.
+- Docker Compose validation and fresh scanner/API/web image builds passed.
+- Containerized workflow registered secure and incomplete targets, completed an incomplete deterministic scan, and exported a 5,738-byte PDF. The shared report contained zero findings, eight unknown evaluations, zero known-evidence coverage and all eight per-rule rationales.
+- Secure fixture regression remained 12 evaluations (10 passed, 2 not applicable, 0 findings); vulnerable fixture remained 8 failed evaluations and 8 findings; incomplete remained 8 unknown evaluations and 0 findings.
+- Hosted Supabase was not used for this verification; disposable local PostgreSQL preserved the existing deployment limitation.
+

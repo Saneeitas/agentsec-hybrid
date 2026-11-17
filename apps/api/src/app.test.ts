@@ -64,3 +64,50 @@ describe("laboratory proxy", () => {
   });
 });
 
+describe("fixture discovery", () => {
+  const authorization = { authorization: `Bearer ${config.apiAuthToken}` };
+  const store = {} as Store;
+  it("requires authentication and returns only scanner-approved safe metadata", async () => {
+    const catalog = [{ fixtureRef: "lab://secure-agent", displayName: "Secure AI Agent", description: "Secure fixture", fixtureType: "secure", supportedModes: ["deterministic", "adaptive", "hybrid"] }];
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(() => Promise.resolve(new Response(JSON.stringify(catalog), { status: 200 }))));
+    const app = buildApp(config, store);
+    expect((await app.inject({ method: "GET", url: "/api/v1/fixtures" })).statusCode).toBe(401);
+    const response = await app.inject({ method: "GET", url: "/api/v1/fixtures", headers: authorization });
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual(catalog);
+    await app.close();
+  });
+
+  it("returns an actionable bounded error when registry retrieval fails", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+    const app = buildApp(config, store);
+    const response = await app.inject({ method: "GET", url: "/api/v1/fixtures", headers: authorization });
+    expect(response.statusCode).toBe(503);
+    expect(response.json()).toEqual({ error: "fixture_catalog_unavailable" });
+    await app.close();
+  });
+
+  it("rejects unknown and held-out fixture identifiers despite valid lab syntax", async () => {
+    const catalog = [{ fixtureRef: "lab://secure-agent", displayName: "Secure AI Agent", description: "Secure fixture", fixtureType: "secure", supportedModes: ["deterministic", "adaptive", "hybrid"] }];
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(() => Promise.resolve(new Response(JSON.stringify(catalog), { status: 200 }))));
+    const app = buildApp(config, store);
+    for (const fixtureRef of ["lab://unknown-agent", "lab://eval-secure-control"]) {
+      const response = await app.inject({ method: "POST", url: "/api/v1/targets", headers: authorization, payload: { name: "Rejected", fixtureRef, authorizationConfirmed: true } });
+      expect(response.statusCode).toBe(400);
+      expect(response.json()).toEqual({ error: "unsupported_fixture" });
+    }
+    await app.close();
+  });
+});
+
+describe("report route validation", () => {
+  it("rejects unauthenticated and malformed scan identifiers before storage access", async () => {
+    const app = buildApp(config, {} as Store);
+    expect((await app.inject({ method: "GET", url: "/api/v1/scans/not-a-uuid/report.pdf" })).statusCode).toBe(401);
+    const response = await app.inject({ method: "GET", url: "/api/v1/scans/not-a-uuid/report.pdf", headers: { authorization: `Bearer ${config.apiAuthToken}` } });
+    expect(response.statusCode).toBe(400);
+    expect(response.json().error).toBe("invalid_request");
+    await app.close();
+  });
+});
+

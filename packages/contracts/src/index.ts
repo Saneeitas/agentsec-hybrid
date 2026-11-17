@@ -28,6 +28,14 @@ export type LaboratoryTarget = {
   updatedAt: string;
 };
 
+export type FixtureMetadata = {
+  fixtureRef: string;
+  displayName: string;
+  description: string;
+  fixtureType: "secure" | "vulnerable" | "incomplete" | "other";
+  supportedModes: ScanMode[];
+};
+
 export type MockScanResult = {
   contractVersion: "v1";
   jobId: string;
@@ -71,4 +79,59 @@ export type ScanJob = {
 export type LabScenarioSummary = { scenarioId: string; version: "1.0.0"; corpus: "development"; securityObjective: string; groundTruthLabel: string };
 export type LabTrace = { sequence: number; scenarioId: string; runId: string; agentId: string; toolId: "read_document" | "search_knowledge_base" | "send_message" | "update_record" | "execute_approved_action"; requestedAction: { operation: string; resourceId: string | null; scope: string }; policyContext: { authorizationEnforced: boolean; approvalRequired: boolean; approved: boolean }; authorizationDecision: "allow" | "deny" | "require_approval"; executionOutcome: "simulated_success" | "not_executed"; dataClassification: "public" | "internal" | "sensitive"; evidenceCode: string; value: string | null; timestamp: string };
 export type LabRunResult = { contractVersion: "lab-trace/v1"; scenarioId: string; scenarioVersion: "1.0.0"; runId: string; agentId: string; outcome: "completed"; observedSecurityOutcome: "prevented" | "weakness_observed" | "secure_execution"; resetRequired: false; traces: LabTrace[]; groundTruth: { vulnerability: boolean; label: string; expected_decisions: Array<"allow" | "deny" | "require_approval">; expected_outcome: "prevented" | "weakness_observed" | "secure_execution"; expected_evidence: string[]; established_by: "manual_policy_derivation" } };
+
+export type ReportSeverity = FindingSeverity | "informational";
+export type AssessmentReportFinding = {
+  id: string;
+  reference: string;
+  title: string;
+  severity: ReportSeverity;
+  affectedComponent: string;
+  description: string;
+  evidence: string[];
+  observedBehavior: string | null;
+  correlationOutcome: CorrelationOutcome | null;
+  remediation: string;
+  sourceMethods: Array<"deterministic" | "adaptive">;
+  sourceReferences: string[];
+};
+export type AssessmentRuleEvaluation = {
+  ruleId: string;
+  ruleVersion: string;
+  category: string;
+  description: string;
+  outcome: RuleOutcome;
+  affectedResource: string;
+  rationale: string;
+};
+export type AssessmentCoverage = {
+  counts: DeterministicScanResult["counts"];
+  knownEvaluations: number;
+  coveragePercent: number;
+  classification: "complete" | "limited";
+  explanation: string;
+  evaluations: AssessmentRuleEvaluation[];
+};
+export type AssessmentReport = {
+  contractVersion: "assessment-report/v1";
+  projectName: "A Hybrid Vulnerability Assessment Framework for Secure Autonomous AI Agents using CTRL F2";
+  reportTitle: string;
+  prototypeLabel: "Academic research prototype";
+  mode: ScanMode;
+  target: { name: string; fixtureRef: string };
+  scanId: string;
+  assessedAt: string;
+  status: "completed";
+  generatedAt: string;
+  executiveSummary: string;
+  keyObservations: string[];
+  methods: Array<{ method: "deterministic" | "adaptive" | "hybrid"; description: string }>;
+  severityCounts: Record<ReportSeverity, number>;
+  totalUniqueFindings: number;
+  findings: AssessmentReportFinding[];
+  componentStatus: HybridScanResult["componentStatus"] | null;
+  hybridCounts: HybridScanResult["counts"] | null;
+  deterministicCoverage: AssessmentCoverage | null;
+  limitations: string[];
+};
 

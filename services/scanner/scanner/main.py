@@ -7,7 +7,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 
 from .deterministic.engine import build_result
-from .deterministic.registry import FixtureError, load_fixture
+from .deterministic.registry import FixtureError, list_public_fixtures, load_fixture
 from .adaptive.engine import execute_adaptive
 from .adaptive.models import AdaptiveBudgets, AdaptiveRequest
 from .adaptive.provider import ProviderError, configured_provider
@@ -114,6 +114,11 @@ async def execute_deterministic_scan(request: DeterministicScanRequest) -> dict[
     except FixtureError as error:
         raise HTTPException(status_code=422, detail=str(error)) from error
     return build_result(request.job_id, request.fixture_ref, manifest)
+
+
+@app.get("/internal/v1/fixtures", dependencies=[Depends(require_service_token)])
+async def fixture_catalog() -> list[dict[str, object]]:
+    return list_public_fixtures()
 
 
 @app.get("/internal/v1/lab/scenarios", dependencies=[Depends(require_service_token)])
