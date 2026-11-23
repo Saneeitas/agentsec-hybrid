@@ -139,6 +139,79 @@ Use a suitable Supabase connection endpoint for the application's connection lif
 
 The laboratory is implemented inside the scanner package; research protocol, corpus and artifacts are under `research/`.
 
+### Quick start: run locally (step by step)
+
+The simplest way to run the full app on your machine, using a local PostgreSQL database and no Docker.
+
+**Prerequisites:** Node.js 22+, Python 3.12+, PostgreSQL 16+ (for example `brew install postgresql@16 && brew services start postgresql@16`).
+
+**1. Create the database (once)**
+```bash
+createdb agentic_framework
+```
+
+**2. Create `.env` (once)**
+```bash
+cp .env.example .env
+openssl rand -hex 32   # run twice: one value for API_AUTH_TOKEN, another for SCANNER_SERVICE_TOKEN
+```
+Edit `.env` and set:
+```bash
+DATABASE_URL=postgresql://<your-mac-username>@localhost:5432/agentic_framework
+DATABASE_SSL=false
+API_AUTH_TOKEN=<first generated value>
+SCANNER_SERVICE_TOKEN=<second generated value>
+```
+
+**3. Install dependencies and create the tables (once)**
+```bash
+npm install
+python3 -m venv .venv
+.venv/bin/pip install -e './services/scanner[dev]'
+npm run db:migrate
+```
+
+**4. Start the three services**: open three terminals at the repository root.
+
+Terminal 1, scanner (port 8000):
+```bash
+set -a && source .env && set +a
+.venv/bin/uvicorn scanner.main:app --reload --app-dir services/scanner --port 8000
+```
+
+Terminal 2, API and scan worker (port 3000):
+```bash
+set -a && source .env && set +a
+SCANNER_BASE_URL=http://localhost:8000 npm run dev --workspace=@asf/api
+```
+
+Terminal 3, web dashboard (port 5173):
+```bash
+npm run dev --workspace=@asf/web
+```
+
+**5. Use the app**
+1. Open `http://localhost:5173`.
+2. Sign in with the `API_AUTH_TOKEN` value from `.env`.
+3. Register a fixture target (for example `lab://vulnerable-agent`), create a deterministic, adaptive or hybrid scan, then open the report or export the PDF.
+
+**Check that it is running:** `curl localhost:3000/health` should return `{"service":"api","status":"ok",...}`. Stop each service with `Ctrl+C`.
+
+**Run the tests (optional)**
+```bash
+npm test
+.venv/bin/pytest services/scanner
+```
+
+| Problem | Fix |
+| --- | --- |
+| `Invalid environment configuration` | A token in `.env` is shorter than 32 characters, or `DATABASE_URL` is missing. |
+| `Invalid operator token` in the dashboard | Paste the exact `API_AUTH_TOKEN` from `.env`, then restart the API if you changed it. |
+| Dashboard shows the scanner as unavailable | Terminal 1 is not running, or terminals 1 and 2 have different `SCANNER_SERVICE_TOKEN` values. |
+| Database connection error | Check Postgres is running (`brew services list`) and that `DATABASE_SSL=false` for the local database. |
+
+For a hosted deployment, see "Live demonstration on Render" in [docs/deployment-runbook.md](docs/deployment-runbook.md).
+
 ### M1 local setup
 
 Prerequisites: Node.js 22+, Python 3.12+, Docker with Compose, and a Supabase PostgreSQL connection string.
