@@ -74,6 +74,20 @@ export class Store {
       return job(row!);
     });
   }
+  // Results, findings, reports and transitions are removed by ON DELETE CASCADE. Active jobs must be cancelled first.
+  async deleteJob(id: string): Promise<"deleted" | "active" | null> {
+    return this.sql.begin(async (tx) => {
+      const [current] = await tx<JobRow[]>`SELECT * FROM scan_jobs WHERE id=${id} FOR UPDATE`;
+      if (!current) return null;
+      if (current.status === "queued" || current.status === "running") return "active";
+      await tx`DELETE FROM scan_jobs WHERE id=${id}`;
+      return "deleted";
+    });
+  }
+  async deleteFinishedJobs(): Promise<number> {
+    const rows = await this.sql`DELETE FROM scan_jobs WHERE status IN ('completed', 'failed', 'cancelled') RETURNING id`;
+    return rows.length;
+  }
   async claimJob(owner: string, leaseMs: number): Promise<ScanJob | null> {
     return this.sql.begin(async (tx) => {
       const [current] = await tx<JobRow[]>`SELECT * FROM scan_jobs WHERE cancel_requested_at IS NULL AND attempts < max_attempts AND ((status='queued' AND next_attempt_at <= now()) OR (status='running' AND lease_expires_at < now())) ORDER BY created_at FOR UPDATE SKIP LOCKED LIMIT 1`;

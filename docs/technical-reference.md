@@ -27,6 +27,8 @@ All application routes except health/status require `Authorization: Bearer <API_
 | `GET /api/v1/scans/:id/report` | Normalized completed assessment report JSON |
 | `GET /api/v1/scans/:id/report.pdf` | Download the same completed report as PDF |
 | `POST /api/v1/scans/:id/cancel` | Cancel queued work or request in-flight cancellation |
+| `DELETE /api/v1/scans/:id` | Permanently delete one completed, failed or cancelled scan with its results, findings, report data and transition log (cascade). Queued or running scans return `409 scan_active_cancel_first`; unknown IDs return 404. Targets are kept. |
+| `DELETE /api/v1/scans` | Permanently delete every completed, failed and cancelled scan; returns `{ "deleted": n }`. Queued and running scans are kept. |
 | `GET /api/v1/lab/scenarios` | List development scenarios |
 | `POST /api/v1/lab/runs` | Run one predefined scenario |
 | `POST /api/v1/lab/reset` | Confirm stateless reset for a predefined scenario |

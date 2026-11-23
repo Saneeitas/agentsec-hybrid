@@ -109,5 +109,22 @@ describe("report route validation", () => {
     expect(response.json().error).toBe("invalid_request");
     await app.close();
   });
+
+  it("requires authentication and a valid identifier to delete scans", async () => {
+    const app = buildApp(config, {} as Store);
+    expect((await app.inject({ method: "DELETE", url: "/api/v1/scans/not-a-uuid" })).statusCode).toBe(401);
+    expect((await app.inject({ method: "DELETE", url: "/api/v1/scans" })).statusCode).toBe(401);
+    const response = await app.inject({ method: "DELETE", url: "/api/v1/scans/not-a-uuid", headers: { authorization: `Bearer ${config.apiAuthToken}` } });
+    expect(response.statusCode).toBe(400);
+    expect(response.json().error).toBe("invalid_request");
+    await app.close();
+  });
+
+  it("allows DELETE in CORS preflight for the dashboard origin", async () => {
+    const app = buildApp(config, {} as Store);
+    const response = await app.inject({ method: "OPTIONS", url: "/api/v1/scans/x", headers: { origin: config.webOrigin, "access-control-request-method": "DELETE" } });
+    expect(response.headers["access-control-allow-methods"]).toContain("DELETE");
+    await app.close();
+  });
 });
 
