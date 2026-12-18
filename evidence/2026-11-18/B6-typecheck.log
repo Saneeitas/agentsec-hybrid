@@ -1,0 +1,26 @@
+# command: for w in @asf/api @asf/web @asf/contracts; do echo "== $w"; npm run typecheck --workspace=$w; echo "workspace_exit=$?"; done
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:33:36Z
+----
+== @asf/api
+
+> @asf/api@0.1.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+workspace_exit=0
+== @asf/web
+
+> @asf/web@0.1.0 typecheck
+> tsc --noEmit
+
+workspace_exit=0
+== @asf/contracts
+
+> @asf/contracts@0.1.0 typecheck
+> tsc --noEmit
+
+workspace_exit=0
+----
+# finished: 2026-11-18T14:33:53Z
+# exit_code: 0
+# duration_seconds: 17.0

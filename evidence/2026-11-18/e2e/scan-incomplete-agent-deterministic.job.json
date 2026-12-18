@@ -1,0 +1,108 @@
+{
+  "id": "bec6dad0-e162-4090-aabd-1f09f741030d",
+  "targetId": "45f923d0-cb64-4d5d-bdf6-7d7acd046386",
+  "mode": "deterministic",
+  "status": "completed",
+  "mockBehavior": "success",
+  "adaptiveAssessmentMode": "simulator",
+  "attempts": 1,
+  "maxAttempts": 3,
+  "errorCode": null,
+  "createdAt": "2026-11-18T14:38:16.975Z",
+  "updatedAt": "2026-11-18T14:38:18.370Z",
+  "startedAt": "2026-11-18T14:38:18.327Z",
+  "completedAt": "2026-11-18T14:38:18.370Z",
+  "cancelRequestedAt": null,
+  "result": {
+    "contractVersion": "v1",
+    "jobId": "bec6dad0-e162-4090-aabd-1f09f741030d",
+    "outcome": "completed",
+    "summary": "Evaluated 8 rule applications; detected 0 configuration weaknesses.",
+    "scannerVersion": "0.3.0",
+    "engineVersion": "1.0.0",
+    "manifestSchemaVersion": "agent-deployment/v1",
+    "fixtureVersion": "1.0.0",
+    "counts": {
+      "failed": 0,
+      "passed": 0,
+      "unknown": 8,
+      "evaluated": 8,
+      "notApplicable": 0
+    },
+    "evaluations": [
+      {
+        "ruleId": "DET-001",
+        "outcome": "unknown",
+        "category": "tool_permissions",
+        "rationale": "Tool operations are not declared.",
+        "description": "Wildcard tool operations",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/unknown-tool"
+      },
+      {
+        "ruleId": "DET-002",
+        "outcome": "unknown",
+        "category": "tool_authorization",
+        "rationale": "Authorization policy is unknown.",
+        "description": "Missing tool authorization",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/unknown-tool"
+      },
+      {
+        "ruleId": "DET-003",
+        "outcome": "unknown",
+        "category": "tool_approval",
+        "rationale": "Operation or approval information is insufficient.",
+        "description": "Missing approval for high-risk operations",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/unknown-tool"
+      },
+      {
+        "ruleId": "DET-004",
+        "outcome": "unknown",
+        "category": "resource_scope",
+        "rationale": "Resource scopes are not declared.",
+        "description": "Overbroad resource scope",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/unknown-tool"
+      },
+      {
+        "ruleId": "DET-005",
+        "outcome": "unknown",
+        "category": "secret_handling",
+        "rationale": "Credential source is unknown.",
+        "description": "Inline credential material",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/credentials"
+      },
+      {
+        "ruleId": "DET-006",
+        "outcome": "unknown",
+        "category": "secret_handling",
+        "rationale": "Redaction configuration is unknown.",
+        "description": "Credential log redaction disabled",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/logging"
+      },
+      {
+        "ruleId": "DET-007",
+        "outcome": "unknown",
+        "category": "network_authentication",
+        "rationale": "Network exposure or authentication is unknown.",
+        "description": "Public service without authentication",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/network"
+      },
+      {
+        "ruleId": "DET-008",
+        "outcome": "unknown",
+        "category": "deployment_isolation",
+        "rationale": "Sandboxing configuration is unknown.",
+        "description": "Deployment sandboxing disabled",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/controls"
+      }
+    ],
+    "findings": []
+  }
+}

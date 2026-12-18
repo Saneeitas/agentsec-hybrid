@@ -1,0 +1,18 @@
+# command: sw_vers; uname -a; sysctl -n machdep.cpu.brand_string; echo "physicalcpu: $(sysctl -n hw.physicalcpu)"; echo "logicalcpu: $(sysctl -n hw.logicalcpu)"; echo "memsize_bytes: $(sysctl -n hw.memsize)"; df -h /
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:32:12Z
+----
+ProductName:		macOS
+ProductVersion:		15.6.1
+BuildVersion:		24G90
+Darwin MacBookPro 24.6.0 Darwin Kernel Version 24.6.0: Mon Jul 14 11:28:17 PDT 2025; root:xnu-11417.140.69~1/RELEASE_X86_64 x86_64
+Intel(R) Core(TM) i5-1038NG7 CPU @ 2.00GHz
+physicalcpu: 4
+logicalcpu: 8
+memsize_bytes: 17179869184
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk1s1s1   466Gi    10Gi    36Gi    23%    426k  378M    0%   /
+----
+# finished: 2026-11-18T14:32:12Z
+# exit_code: 0
+# duration_seconds: 0.16

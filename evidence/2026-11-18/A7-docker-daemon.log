@@ -1,0 +1,12 @@
+# command: docker info --format "server={{.ServerVersion}} os={{.OperatingSystem}} cpus={{.NCPU}} mem={{.MemTotal}}"; docker images --format "{{.Repository}}:{{.Tag}}" | grep -iE "postgres|agentic" || echo "no postgres/agentic images present"
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:32:34Z
+----
+server= os= cpus=0 mem=0
+Cannot connect to the Docker daemon at unix:///Users/macbookpro/.docker/run/docker.sock. Is the docker daemon running?
+Cannot connect to the Docker daemon at unix:///Users/macbookpro/.docker/run/docker.sock. Is the docker daemon running?
+no postgres/agentic images present
+----
+# finished: 2026-11-18T14:32:36Z
+# exit_code: 0
+# duration_seconds: 1.55

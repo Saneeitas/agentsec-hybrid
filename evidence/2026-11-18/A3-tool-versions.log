@@ -1,0 +1,16 @@
+# command: echo -n "node "; node --version; echo -n "npm "; npm --version; echo -n "python3 "; python3 --version; echo -n "venv python "; .venv/bin/python --version; echo -n "docker "; docker --version; echo -n "compose "; docker compose version; echo -n "psql "; psql --version; echo -n "postgres server (local): "; (cd apps/api && set -a && source ../../.env && set +a && node --input-type=module -e "import postgres from \"postgres\"; const s=postgres(process.env.DATABASE_URL,{ssl:false}); const r=await s\`select version()\`; console.log(r[0].version); await s.end();")
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:32:13Z
+----
+node v22.14.0
+npm 11.7.0
+python3 Python 3.13.3
+venv python Python 3.13.3
+docker Docker version 28.4.0, build d8eb465
+compose Docker Compose version v2.39.4-desktop.1
+psql zsh:1: command not found: psql
+postgres server (local): PostgreSQL 15.14 on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.6), 64-bit
+----
+# finished: 2026-11-18T14:32:15Z
+# exit_code: 0
+# duration_seconds: 2.39

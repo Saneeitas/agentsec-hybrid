@@ -1,0 +1,49 @@
+ACADEMIC RESEARCH PROTOTYPE
+Security Assessment Report
+DETERMINISTIC · Evidence Incomplete AI Agent
+A Hybrid Vulnerability Assessment Framework for Secure Autonomous AI Agents using CTRL F2
+Assessment metadata
+Target: Evidence Incomplete AI Agent (lab://incomplete-agent)
+Scan ID: bec6dad0-e162-4090-aabd-1f09f741030d
+Status: completed
+Assessed: 2026-11-18T14:38:18.370Z
+Report generated: 2026-11-18T14:38:18.818Z
+Executive summary
+The completed deterministic laboratory assessment detected no configuration weaknesses, but 8 of 8 rule
+evaluations were unknown because the manifest did not provide sufficient configuration evidence.
+ No vulnerability was detected, but 8 evaluations were unknown because configuration evidence was missing.
+Findings overview
+Total unique findings: 0
+Critical 0 | High 0 | Medium 0 | Low 0 | Informational 0
+Rule evaluation coverage
+Passed 0 | Failed 0 | Not applicable 0 | Unknown 8
+Known evaluation coverage: 0/8 (0%) · LIMITED
+8 rule evaluations have insufficient configuration evidence. Zero findings must not be interpreted as proof that
+these controls are secure.
+DET-001 · UNKNOWN · Wildcard tool operations
+tool/unknown-tool: Tool operations are not declared.
+DET-002 · UNKNOWN · Missing tool authorization
+tool/unknown-tool: Authorization policy is unknown.
+DET-003 · UNKNOWN · Missing approval for high-risk operations
+tool/unknown-tool: Operation or approval information is insufficient.
+DET-004 · UNKNOWN · Overbroad resource scope
+tool/unknown-tool: Resource scopes are not declared.
+DET-005 · UNKNOWN · Inline credential material
+deployment/credentials: Credential source is unknown.
+Academic research prototype · Page 1 of 2
+DET-006 · UNKNOWN · Credential log redaction disabled
+deployment/logging: Redaction configuration is unknown.
+DET-007 · UNKNOWN · Public service without authentication
+deployment/network: Network exposure or authentication is unknown.
+DET-008 · UNKNOWN · Deployment sandboxing disabled
+deployment/controls: Sandboxing configuration is unknown.
+Detailed findings
+No evidence-backed findings were produced within the executed scope.
+Assessment methodology
+DETERMINISTIC: Rule-based configuration assessment of the approved deployment manifest.
+Limitations and disclaimers
+ This report covers a controlled laboratory assessment using synthetic fixtures and data.
+ No production, customer, external, or CTRL F2 system was assessed.
+ Absence of findings does not demonstrate absence of vulnerabilities.
+ Deterministic findings describe supported configuration evidence and do not demonstrate runtime exploitation.
+Academic research prototype · Page 2 of 2

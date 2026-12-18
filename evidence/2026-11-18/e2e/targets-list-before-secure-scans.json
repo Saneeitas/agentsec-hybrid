@@ -1,0 +1,29 @@
+[
+  {
+    "id": "6b770ae9-ac3e-414e-85d7-ba2d721628cc",
+    "name": "Evidence Vulnerable Agent (renamed)",
+    "fixtureRef": "lab://vulnerable-agent",
+    "description": "edited",
+    "authorizationConfirmed": true,
+    "createdAt": "2026-11-18T14:38:16.732Z",
+    "updatedAt": "2026-11-18T14:38:16.751Z"
+  },
+  {
+    "id": "45f923d0-cb64-4d5d-bdf6-7d7acd046386",
+    "name": "Evidence Incomplete AI Agent",
+    "fixtureRef": "lab://incomplete-agent",
+    "description": "Evidence run 2026-11-18",
+    "authorizationConfirmed": true,
+    "createdAt": "2026-11-18T14:38:16.700Z",
+    "updatedAt": "2026-11-18T14:38:16.700Z"
+  },
+  {
+    "id": "e41ffbe5-b42f-4c61-ac57-f025dbe1745c",
+    "name": "Adaptive cancel",
+    "fixtureRef": "lab://secure-agent",
+    "description": null,
+    "authorizationConfirmed": true,
+    "createdAt": "2026-11-18T14:35:32.982Z",
+    "updatedAt": "2026-11-18T14:35:32.982Z"
+  }
+]

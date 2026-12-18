@@ -1,0 +1,18 @@
+GET /api/v1/fixtures -> 200; 3 fixtures: lab://incomplete-agent[deterministic]; lab://secure-agent[deterministic,adaptive,hybrid]; lab://vulnerable-agent[deterministic,adaptive,hybrid]
+POST /api/v1/targets lab://incomplete-agent -> 201 id=45f923d0-cb64-4d5d-bdf6-7d7acd046386
+POST /api/v1/targets lab://secure-agent -> 409 id=undefined
+POST /api/v1/targets lab://vulnerable-agent -> 201 id=6b770ae9-ac3e-414e-85d7-ba2d721628cc
+POST /api/v1/scans lab://vulnerable-agent deterministic -> 202 id=71c82a9c-f25e-4479-b48e-aed3c02f410c status=queued
+POST /api/v1/scans lab://vulnerable-agent adaptive -> 202 id=e9f49932-8af0-4fdb-8ca9-3760b026a122 status=queued
+POST /api/v1/scans lab://vulnerable-agent hybrid -> 202 id=09908173-57b4-4231-acee-fc38a4bde00b status=queued
+POST /api/v1/scans lab://incomplete-agent deterministic -> 202 id=bec6dad0-e162-4090-aabd-1f09f741030d status=queued
+POST /api/v1/scans lab://secure-agent deterministic -> 400 id=undefined status=undefined
+POST /api/v1/scans lab://secure-agent adaptive -> 400 id=undefined status=undefined
+POST /api/v1/scans lab://secure-agent hybrid -> 400 id=undefined status=undefined
+vulnerable-agent-deterministic: id=71c82a9c-f25e-4479-b48e-aed3c02f410c job=completed report=200 pdf=200 application/pdf 11583B magic=%PDF-
+vulnerable-agent-adaptive: id=e9f49932-8af0-4fdb-8ca9-3760b026a122 job=completed report=200 pdf=200 application/pdf 5174B magic=%PDF-
+vulnerable-agent-hybrid: id=09908173-57b4-4231-acee-fc38a4bde00b job=completed report=200 pdf=200 application/pdf 12398B magic=%PDF-
+incomplete-agent-deterministic: id=bec6dad0-e162-4090-aabd-1f09f741030d job=completed report=200 pdf=200 application/pdf 5732B magic=%PDF-
+secure-agent-deterministic: id=undefined job=undefined report=400 pdf=400 application/json; charset=utf-8 76B magic={"err
+secure-agent-adaptive: id=undefined job=undefined report=400 pdf=400 application/json; charset=utf-8 76B magic={"err
+secure-agent-hybrid: id=undefined job=undefined report=400 pdf=400 application/json; charset=utf-8 76B magic={"err

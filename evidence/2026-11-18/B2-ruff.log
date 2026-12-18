@@ -1,0 +1,9 @@
+# command: .venv/bin/ruff check --no-cache services/scanner research/evaluation
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:33:06Z
+----
+All checks passed!
+----
+# finished: 2026-11-18T14:33:07Z
+# exit_code: 0
+# duration_seconds: 0.96

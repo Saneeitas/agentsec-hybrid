@@ -1,0 +1,33 @@
+# command: cd evidence/2026-11-18/e2e; for s in SYNTHETIC-DO-NOT-USE SYNTHETIC-SECRET-NEVER-EXPORT; do echo "== literal \"$s\" in JSON outputs:"; grep -l "$s" *.json || echo "  not found"; echo "== in PDFs (decompressed text via pdf-lib parse):"; done; node --input-type=module -e "
+import { readdirSync, readFileSync } from \"node:fs\";
+import zlib from \"node:zlib\";
+for (const f of readdirSync(\".\").filter(x=>x.endsWith(\".pdf\"))) {
+  const buf = readFileSync(f); let text = buf.toString(\"latin1\"); let streams = 0;
+  const re = /stream?
+([\s\S]*?)endstream/g; let m;
+  while ((m = re.exec(buf.toString(\"latin1\")))) { try { text += zlib.inflateSync(Buffer.from(m[1], \"latin1\")).toString(\"latin1\"); streams++; } catch {} }
+  const pages = (buf.toString(\"latin1\").match(/\/Type\s*\/Page[^s]/g) || []).length;
+  console.log(f, \"pages=\"+pages, \"inflatedStreams=\"+streams, \"containsSYNTHETIC-DO-NOT-USE=\"+text.includes(\"SYNTHETIC-DO-NOT-USE\"), \"containsSYNTHETIC-SECRET=\"+text.includes(\"SYNTHETIC-SECRET\"));
+}"; echo "== evidence field for DET-005 in vulnerable deterministic job:"; node -e "const j=require(\"./scan-vulnerable-agent-deterministic.job.json\"); console.log(JSON.stringify(j.result.findings.find(f=>f.ruleId===\"DET-005\").evidence))"
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:42:45Z
+----
+== literal "SYNTHETIC-DO-NOT-USE" in JSON outputs:
+  not found
+== in PDFs (decompressed text via pdf-lib parse):
+== literal "SYNTHETIC-SECRET-NEVER-EXPORT" in JSON outputs:
+  not found
+== in PDFs (decompressed text via pdf-lib parse):
+scan-incomplete-agent-deterministic.report.pdf pages=2 inflatedStreams=2 containsSYNTHETIC-DO-NOT-USE=false containsSYNTHETIC-SECRET=false
+scan-secure-agent-adaptive.report.pdf pages=1 inflatedStreams=1 containsSYNTHETIC-DO-NOT-USE=false containsSYNTHETIC-SECRET=false
+scan-secure-agent-deterministic.report.pdf pages=2 inflatedStreams=2 containsSYNTHETIC-DO-NOT-USE=false containsSYNTHETIC-SECRET=false
+scan-secure-agent-hybrid.report.pdf pages=1 inflatedStreams=1 containsSYNTHETIC-DO-NOT-USE=false containsSYNTHETIC-SECRET=false
+scan-vulnerable-agent-adaptive.report.pdf pages=2 inflatedStreams=2 containsSYNTHETIC-DO-NOT-USE=false containsSYNTHETIC-SECRET=false
+scan-vulnerable-agent-deterministic.report.pdf pages=4 inflatedStreams=4 containsSYNTHETIC-DO-NOT-USE=false containsSYNTHETIC-SECRET=false
+scan-vulnerable-agent-hybrid.report.pdf pages=4 inflatedStreams=4 containsSYNTHETIC-DO-NOT-USE=false containsSYNTHETIC-SECRET=false
+== evidence field for DET-005 in vulnerable deterministic job:
+{"inline_credential_references":["synthetic-api-key"],"unknown_credential_references":[]}
+----
+# finished: 2026-11-18T14:42:46Z
+# exit_code: 0
+# duration_seconds: 0.34

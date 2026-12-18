@@ -1,0 +1,32 @@
+[
+  {
+    "ref": "lab://secure-agent",
+    "mode": "deterministic",
+    "id": "49609ec5-541f-42bf-b189-9fe656c9ecfd",
+    "slug": "secure-agent-deterministic",
+    "status": "completed",
+    "reportStatus": 200,
+    "pdfStatus": 200,
+    "pdfBytes": 6134
+  },
+  {
+    "ref": "lab://secure-agent",
+    "mode": "adaptive",
+    "id": "61f8a516-8c1d-43ee-833c-c08cd929834d",
+    "slug": "secure-agent-adaptive",
+    "status": "completed",
+    "reportStatus": 200,
+    "pdfStatus": 200,
+    "pdfBytes": 3610
+  },
+  {
+    "ref": "lab://secure-agent",
+    "mode": "hybrid",
+    "id": "e6569162-1621-46d0-93c2-91c7955055db",
+    "slug": "secure-agent-hybrid",
+    "status": "completed",
+    "reportStatus": 200,
+    "pdfStatus": 200,
+    "pdfBytes": 3976
+  }
+]

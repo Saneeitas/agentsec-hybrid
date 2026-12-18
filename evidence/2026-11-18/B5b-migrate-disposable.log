@@ -1,0 +1,21 @@
+# command: DATABASE_URL="$TEST_DATABASE_URL" DATABASE_SSL=false npm run db:migrate
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:35:10Z
+----
+
+> agentic-security-framework@0.1.0 db:migrate
+> npm run db:migrate --workspace=@asf/api
+
+
+> @asf/api@0.1.0 db:migrate
+> npm run build && node dist/database/migrate.js
+
+
+> @asf/api@0.1.0 build
+> tsc -p tsconfig.json
+
+Database migrations completed
+----
+# finished: 2026-11-18T14:35:24Z
+# exit_code: 0
+# duration_seconds: 14.13

@@ -1,0 +1,147 @@
+{
+  "noToken": {
+    "status": 401,
+    "json": {
+      "error": "unauthorized"
+    }
+  },
+  "wrongToken": {
+    "status": 401,
+    "json": {
+      "error": "unauthorized"
+    }
+  },
+  "unknownFixture": {
+    "status": 400,
+    "json": {
+      "error": "unsupported_fixture"
+    }
+  },
+  "heldOut:lab://eval-behavior-only": {
+    "status": 400,
+    "json": {
+      "error": "unsupported_fixture"
+    }
+  },
+  "heldOut:lab://eval-config-mitigated": {
+    "status": 400,
+    "json": {
+      "error": "unsupported_fixture"
+    }
+  },
+  "heldOut:lab://eval-incomplete": {
+    "status": 400,
+    "json": {
+      "error": "unsupported_fixture"
+    }
+  },
+  "heldOut:lab://eval-secure-control": {
+    "status": 400,
+    "json": {
+      "error": "unsupported_fixture"
+    }
+  },
+  "heldOut:lab://eval-shared-weakness": {
+    "status": 400,
+    "json": {
+      "error": "unsupported_fixture"
+    }
+  },
+  "heldOut:lab://malformed-agent": {
+    "status": 400,
+    "json": {
+      "error": "unsupported_fixture"
+    }
+  },
+  "heldOut:lab://unsupported-agent": {
+    "status": 400,
+    "json": {
+      "error": "unsupported_fixture"
+    }
+  },
+  "nonLabScheme": {
+    "status": 400,
+    "json": {
+      "error": "invalid_request",
+      "details": [
+        {
+          "path": "fixtureRef",
+          "message": "Invalid string: must match pattern /^lab:\\/\\/[a-z0-9][a-z0-9-]{1,62}$/"
+        }
+      ]
+    }
+  },
+  "missingAuthorizationConfirmation": {
+    "status": 400,
+    "json": {
+      "error": "invalid_request",
+      "details": [
+        {
+          "path": "authorizationConfirmed",
+          "message": "Invalid input: expected true"
+        }
+      ]
+    }
+  },
+  "duplicateFixture": {
+    "status": 409,
+    "json": {
+      "error": "fixture_ref_exists"
+    }
+  },
+  "patchNameDescription": {
+    "status": 200,
+    "json": {
+      "id": "6b770ae9-ac3e-414e-85d7-ba2d721628cc",
+      "name": "Evidence Vulnerable Agent (renamed)",
+      "fixtureRef": "lab://vulnerable-agent",
+      "description": "edited",
+      "authorizationConfirmed": true,
+      "createdAt": "2026-11-18T14:38:16.732Z",
+      "updatedAt": "2026-11-18T14:38:16.751Z"
+    }
+  },
+  "patchFixtureRefRejected": {
+    "status": 400,
+    "json": {
+      "error": "invalid_request",
+      "details": [
+        {
+          "path": "",
+          "message": "Unrecognized key: \"fixtureRef\""
+        }
+      ]
+    }
+  },
+  "targetAfterPatch": {
+    "status": 200,
+    "json": {
+      "id": "6b770ae9-ac3e-414e-85d7-ba2d721628cc",
+      "name": "Evidence Vulnerable Agent (renamed)",
+      "fixtureRef": "lab://vulnerable-agent",
+      "description": "edited",
+      "authorizationConfirmed": true,
+      "createdAt": "2026-11-18T14:38:16.732Z",
+      "updatedAt": "2026-11-18T14:38:16.751Z"
+    }
+  },
+  "unsupportedMode:lab://incomplete-agent:adaptive": {
+    "status": 400,
+    "json": {
+      "error": "unsupported_fixture_mode"
+    }
+  },
+  "unsupportedMode:lab://incomplete-agent:hybrid": {
+    "status": 400,
+    "json": {
+      "error": "unsupported_fixture_mode"
+    }
+  },
+  "cancelFlow": {
+    "createStatus": 202,
+    "cancelStatus": 200,
+    "statusImmediatelyAfterCancel": "cancelled",
+    "statusAfter1500ms": "cancelled",
+    "pdfAfterCancel": 409
+  }
+}

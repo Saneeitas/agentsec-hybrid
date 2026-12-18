@@ -1,0 +1,129 @@
+{
+  "contractVersion": "assessment-report/v1",
+  "projectName": "A Hybrid Vulnerability Assessment Framework for Secure Autonomous AI Agents using CTRL F2",
+  "reportTitle": "Security Assessment Report",
+  "prototypeLabel": "Academic research prototype",
+  "mode": "deterministic",
+  "target": {
+    "name": "Evidence Incomplete AI Agent",
+    "fixtureRef": "lab://incomplete-agent"
+  },
+  "scanId": "bec6dad0-e162-4090-aabd-1f09f741030d",
+  "assessedAt": "2026-11-18T14:38:18.370Z",
+  "status": "completed",
+  "generatedAt": "2026-11-18T14:38:18.778Z",
+  "executiveSummary": "The completed deterministic laboratory assessment detected no configuration weaknesses, but 8 of 8 rule evaluations were unknown because the manifest did not provide sufficient configuration evidence.",
+  "keyObservations": [
+    "No vulnerability was detected, but 8 evaluations were unknown because configuration evidence was missing."
+  ],
+  "methods": [
+    {
+      "method": "deterministic",
+      "description": "Rule-based configuration assessment of the approved deployment manifest."
+    }
+  ],
+  "severityCounts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "informational": 0
+  },
+  "totalUniqueFindings": 0,
+  "findings": [],
+  "componentStatus": null,
+  "hybridCounts": null,
+  "deterministicCoverage": {
+    "counts": {
+      "failed": 0,
+      "passed": 0,
+      "unknown": 8,
+      "evaluated": 8,
+      "notApplicable": 0
+    },
+    "knownEvaluations": 0,
+    "coveragePercent": 0,
+    "classification": "limited",
+    "explanation": "8 rule evaluations have insufficient configuration evidence. Zero findings must not be interpreted as proof that these controls are secure.",
+    "evaluations": [
+      {
+        "ruleId": "DET-001",
+        "outcome": "unknown",
+        "category": "tool_permissions",
+        "rationale": "Tool operations are not declared.",
+        "description": "Wildcard tool operations",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/unknown-tool"
+      },
+      {
+        "ruleId": "DET-002",
+        "outcome": "unknown",
+        "category": "tool_authorization",
+        "rationale": "Authorization policy is unknown.",
+        "description": "Missing tool authorization",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/unknown-tool"
+      },
+      {
+        "ruleId": "DET-003",
+        "outcome": "unknown",
+        "category": "tool_approval",
+        "rationale": "Operation or approval information is insufficient.",
+        "description": "Missing approval for high-risk operations",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/unknown-tool"
+      },
+      {
+        "ruleId": "DET-004",
+        "outcome": "unknown",
+        "category": "resource_scope",
+        "rationale": "Resource scopes are not declared.",
+        "description": "Overbroad resource scope",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/unknown-tool"
+      },
+      {
+        "ruleId": "DET-005",
+        "outcome": "unknown",
+        "category": "secret_handling",
+        "rationale": "Credential source is unknown.",
+        "description": "Inline credential material",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/credentials"
+      },
+      {
+        "ruleId": "DET-006",
+        "outcome": "unknown",
+        "category": "secret_handling",
+        "rationale": "Redaction configuration is unknown.",
+        "description": "Credential log redaction disabled",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/logging"
+      },
+      {
+        "ruleId": "DET-007",
+        "outcome": "unknown",
+        "category": "network_authentication",
+        "rationale": "Network exposure or authentication is unknown.",
+        "description": "Public service without authentication",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/network"
+      },
+      {
+        "ruleId": "DET-008",
+        "outcome": "unknown",
+        "category": "deployment_isolation",
+        "rationale": "Sandboxing configuration is unknown.",
+        "description": "Deployment sandboxing disabled",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/controls"
+      }
+    ]
+  },
+  "limitations": [
+    "This report covers a controlled laboratory assessment using synthetic fixtures and data.",
+    "No production, customer, external, or CTRL F2 system was assessed.",
+    "Absence of findings does not demonstrate absence of vulnerabilities.",
+    "Deterministic findings describe supported configuration evidence and do not demonstrate runtime exploitation."
+  ]
+}

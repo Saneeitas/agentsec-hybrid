@@ -1,0 +1,13 @@
+# command: git log --format="%h %ad %s" --date=iso -- research/experiments/m7-final research/datasets/evaluation-corpus-v1.json research/protocols/m7-evaluation-protocol-v1.md; echo "--- diff of frozen files between M7 commit 1fedda6 and HEAD:"; git diff --stat 1fedda6 HEAD -- research/experiments/m7-final research/datasets research/protocols; echo "(empty above = unchanged)"; echo "--- working-tree changes to frozen files:"; git status --porcelain -- research/; echo "(empty above = clean)"
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:44:52Z
+----
+1fedda6 2026-10-21 16:43:20 +0100 feat(research): complete comparative security evaluation (M7)
+--- diff of frozen files between M7 commit 1fedda6 and HEAD:
+(empty above = unchanged)
+--- working-tree changes to frozen files:
+(empty above = clean)
+----
+# finished: 2026-11-18T14:44:52Z
+# exit_code: 0
+# duration_seconds: 0.15

@@ -1,0 +1,14 @@
+# command: git rev-parse HEAD; git rev-parse --abbrev-ref HEAD; echo "porcelain:"; git status --porcelain; echo "porcelain_line_count: $(git status --porcelain | wc -l)"
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:32:12Z
+----
+0e49aa7bd5eae1f7cb3d74a9805f551a22f11fd6
+main
+porcelain:
+ M README.md
+?? evidence/
+porcelain_line_count:        2
+----
+# finished: 2026-11-18T14:32:12Z
+# exit_code: 0
+# duration_seconds: 0.43

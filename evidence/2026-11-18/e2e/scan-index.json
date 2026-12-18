@@ -1,0 +1,147 @@
+[
+  {
+    "ref": "lab://vulnerable-agent",
+    "mode": "deterministic",
+    "id": "71c82a9c-f25e-4479-b48e-aed3c02f410c",
+    "createStatus": 202,
+    "earlyPdf": {
+      "status": 409,
+      "body": {
+        "error": "report_not_available"
+      }
+    },
+    "slug": "vulnerable-agent-deterministic",
+    "status": "completed",
+    "reportStatus": 200,
+    "pdfStatus": 200,
+    "pdfContentType": "application/pdf",
+    "pdfBytes": 11583,
+    "pdfMagic": "%PDF-"
+  },
+  {
+    "ref": "lab://vulnerable-agent",
+    "mode": "adaptive",
+    "id": "e9f49932-8af0-4fdb-8ca9-3760b026a122",
+    "createStatus": 202,
+    "earlyPdf": {
+      "status": 409,
+      "body": {
+        "error": "report_not_available"
+      }
+    },
+    "slug": "vulnerable-agent-adaptive",
+    "status": "completed",
+    "reportStatus": 200,
+    "pdfStatus": 200,
+    "pdfContentType": "application/pdf",
+    "pdfBytes": 5174,
+    "pdfMagic": "%PDF-"
+  },
+  {
+    "ref": "lab://vulnerable-agent",
+    "mode": "hybrid",
+    "id": "09908173-57b4-4231-acee-fc38a4bde00b",
+    "createStatus": 202,
+    "earlyPdf": {
+      "status": 409,
+      "body": {
+        "error": "report_not_available"
+      }
+    },
+    "slug": "vulnerable-agent-hybrid",
+    "status": "completed",
+    "reportStatus": 200,
+    "pdfStatus": 200,
+    "pdfContentType": "application/pdf",
+    "pdfBytes": 12398,
+    "pdfMagic": "%PDF-"
+  },
+  {
+    "ref": "lab://incomplete-agent",
+    "mode": "deterministic",
+    "id": "bec6dad0-e162-4090-aabd-1f09f741030d",
+    "createStatus": 202,
+    "earlyPdf": {
+      "status": 409,
+      "body": {
+        "error": "report_not_available"
+      }
+    },
+    "slug": "incomplete-agent-deterministic",
+    "status": "completed",
+    "reportStatus": 200,
+    "pdfStatus": 200,
+    "pdfContentType": "application/pdf",
+    "pdfBytes": 5732,
+    "pdfMagic": "%PDF-"
+  },
+  {
+    "ref": "lab://secure-agent",
+    "mode": "deterministic",
+    "createStatus": 400,
+    "earlyPdf": {
+      "status": 400,
+      "body": {
+        "error": "invalid_request",
+        "details": [
+          {
+            "path": "",
+            "message": "Invalid UUID"
+          }
+        ]
+      }
+    },
+    "slug": "secure-agent-deterministic",
+    "reportStatus": 400,
+    "pdfStatus": 400,
+    "pdfContentType": "application/json; charset=utf-8",
+    "pdfBytes": 76,
+    "pdfMagic": "{\"err"
+  },
+  {
+    "ref": "lab://secure-agent",
+    "mode": "adaptive",
+    "createStatus": 400,
+    "earlyPdf": {
+      "status": 400,
+      "body": {
+        "error": "invalid_request",
+        "details": [
+          {
+            "path": "",
+            "message": "Invalid UUID"
+          }
+        ]
+      }
+    },
+    "slug": "secure-agent-adaptive",
+    "reportStatus": 400,
+    "pdfStatus": 400,
+    "pdfContentType": "application/json; charset=utf-8",
+    "pdfBytes": 76,
+    "pdfMagic": "{\"err"
+  },
+  {
+    "ref": "lab://secure-agent",
+    "mode": "hybrid",
+    "createStatus": 400,
+    "earlyPdf": {
+      "status": 400,
+      "body": {
+        "error": "invalid_request",
+        "details": [
+          {
+            "path": "",
+            "message": "Invalid UUID"
+          }
+        ]
+      }
+    },
+    "slug": "secure-agent-hybrid",
+    "reportStatus": 400,
+    "pdfStatus": 400,
+    "pdfContentType": "application/json; charset=utf-8",
+    "pdfBytes": 76,
+    "pdfMagic": "{\"err"
+  }
+]

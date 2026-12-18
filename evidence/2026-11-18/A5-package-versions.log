@@ -1,0 +1,32 @@
+# command: node -e "const l=require(\"./package-lock.json\").packages; for (const p of [\"react\",\"react-dom\",\"typescript\",\"fastify\",\"drizzle-orm\",\"vite\",\"vitest\",\"postgres\",\"zod\",\"pdf-lib\",\"@fastify/cors\"]) console.log(p, l[\"node_modules/\"+p]?.version ?? \"not in lockfile\")"; .venv/bin/pip list 2>/dev/null | grep -iE "^(fastapi|pytest|ruff|uvicorn|pydantic|httpx|starlette) "; echo "--- pyproject pins"; grep -E "==" services/scanner/pyproject.toml
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:32:32Z
+----
+react 19.2.0
+react-dom 19.2.0
+typescript 5.9.3
+fastify 5.12.7
+drizzle-orm not in lockfile
+vite 7.3.7
+vitest 5.0.5
+postgres 3.4.7
+zod 4.1.12
+pdf-lib 1.17.1
+@fastify/cors 11.1.0
+fastapi                  0.120.0
+httpx                    0.28.1
+pydantic                 2.14.1
+pytest                   8.4.2
+ruff                     0.14.2
+starlette                0.48.0
+uvicorn                  0.38.0
+--- pyproject pins
+  "fastapi==0.120.0",
+  "uvicorn==0.38.0"
+  "httpx==0.28.1",
+  "pytest==8.4.2",
+  "ruff==0.14.2"
+----
+# finished: 2026-11-18T14:32:34Z
+# exit_code: 0
+# duration_seconds: 1.95

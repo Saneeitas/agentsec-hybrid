@@ -1,0 +1,9 @@
+# command: DATABASE_URL_DOCKER="$TEST_DATABASE_URL" DATABASE_SSL=false docker compose config --quiet; echo "config_exit=$?"
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:36:00Z
+----
+config_exit=0
+----
+# finished: 2026-11-18T14:36:00Z
+# exit_code: 0
+# duration_seconds: 0.34

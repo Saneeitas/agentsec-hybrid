@@ -1,0 +1,36 @@
+{
+  "status": 200,
+  "json": [
+    {
+      "fixtureRef": "lab://incomplete-agent",
+      "displayName": "Incomplete AI Agent",
+      "description": "Incomplete deployment configuration for testing unknown and insufficient evidence outcomes.",
+      "fixtureType": "incomplete",
+      "supportedModes": [
+        "deterministic"
+      ]
+    },
+    {
+      "fixtureRef": "lab://secure-agent",
+      "displayName": "Secure AI Agent",
+      "description": "Secure deployment configuration with restricted permissions and enforced controls.",
+      "fixtureType": "secure",
+      "supportedModes": [
+        "deterministic",
+        "adaptive",
+        "hybrid"
+      ]
+    },
+    {
+      "fixtureRef": "lab://vulnerable-agent",
+      "displayName": "Vulnerable AI Agent",
+      "description": "Intentionally insecure deployment configuration for controlled security assessment.",
+      "fixtureType": "vulnerable",
+      "supportedModes": [
+        "deterministic",
+        "adaptive",
+        "hybrid"
+      ]
+    }
+  ]
+}

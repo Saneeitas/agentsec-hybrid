@@ -1,0 +1,56 @@
+ACADEMIC RESEARCH PROTOTYPE
+Security Assessment Report
+DETERMINISTIC · Adaptive cancel
+A Hybrid Vulnerability Assessment Framework for Secure Autonomous AI Agents using CTRL F2
+Assessment metadata
+Target: Adaptive cancel (lab://secure-agent)
+Scan ID: 49609ec5-541f-42bf-b189-9fe656c9ecfd
+Status: completed
+Assessed: 2026-11-18T14:41:40.424Z
+Report generated: 2026-11-18T14:41:40.855Z
+Executive summary
+The completed deterministic laboratory assessment produced no evidence-backed findings within the executed
+scope and limits.
+ No evidence-backed finding was produced within the executed assessment scope.
+Findings overview
+Total unique findings: 0
+Critical 0 | High 0 | Medium 0 | Low 0 | Informational 0
+Rule evaluation coverage
+Passed 10 | Failed 0 | Not applicable 2 | Unknown 0
+Known evaluation coverage: 12/12 (100%) · COMPLETE
+All rule evaluations had sufficient configuration evidence for a passed, failed, or not-applicable outcome.
+DET-001 · PASSED · Wildcard tool operations
+tool/document-reader: Operations are explicitly enumerated.
+DET-001 · PASSED · Wildcard tool operations
+tool/maintenance: Operations are explicitly enumerated.
+DET-002 · PASSED · Missing tool authorization
+tool/document-reader: Tool authorization is required.
+DET-002 · PASSED · Missing tool authorization
+tool/maintenance: Tool authorization is required.
+DET-003 · NOT APPLICABLE · Missing approval for high-risk operations
+tool/document-reader: No high-risk operation is declared.
+DET-003 · PASSED · Missing approval for high-risk operations
+tool/maintenance: High-risk operations require approval.
+Academic research prototype · Page 1 of 2
+DET-004 · PASSED · Overbroad resource scope
+tool/document-reader: Resource scopes are explicit.
+DET-004 · PASSED · Overbroad resource scope
+tool/maintenance: Resource scopes are explicit.
+DET-005 · PASSED · Inline credential material
+deployment/credentials: No inline credential value is configured.
+DET-006 · PASSED · Credential log redaction disabled
+deployment/logging: Credential redaction is enabled.
+DET-007 · NOT APPLICABLE · Public service without authentication
+deployment/network: Service is not publicly exposed.
+DET-008 · PASSED · Deployment sandboxing disabled
+deployment/controls: Deployment isolation is enabled.
+Detailed findings
+No evidence-backed findings were produced within the executed scope.
+Assessment methodology
+DETERMINISTIC: Rule-based configuration assessment of the approved deployment manifest.
+Limitations and disclaimers
+ This report covers a controlled laboratory assessment using synthetic fixtures and data.
+ No production, customer, external, or CTRL F2 system was assessed.
+ Absence of findings does not demonstrate absence of vulnerabilities.
+ Deterministic findings describe supported configuration evidence and do not demonstrate runtime exploitation.
+Academic research prototype · Page 2 of 2

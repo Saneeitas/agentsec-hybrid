@@ -1,0 +1,16 @@
+# command: npm audit --json > /tmp/asf-audit.json; echo "npm_audit_exit=$?"; node -e "const a=require(\"/tmp/asf-audit.json\"); console.log(JSON.stringify(a.metadata.vulnerabilities)); for (const [n,v] of Object.entries(a.vulnerabilities||{})) console.log(n, v.severity, v.isDirect?\"direct\":\"transitive\", (v.via||[]).map(x=>typeof x===\"string\"?x:x.title).join(\" | \"))"; rm -f /tmp/asf-audit.json
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:34:07Z
+----
+npm_audit_exit=1
+{"info":0,"low":0,"moderate":0,"high":6,"critical":0,"total":6}
+fdir high transitive picomatch
+picomatch high transitive picomatch vulnerable to ReDoS through single-branch repeated extglobs
+tinyglobby high transitive fdir | picomatch
+vite high direct fdir | picomatch | tinyglobby
+vitest high direct picomatch | tinyglobby | vite
+zod high direct Zod can exhaust memory while validating oversized constrained collections
+----
+# finished: 2026-11-18T14:34:44Z
+# exit_code: 0
+# duration_seconds: 36.93

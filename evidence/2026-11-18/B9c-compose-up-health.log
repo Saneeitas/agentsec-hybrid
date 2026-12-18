@@ -1,0 +1,53 @@
+# command: DATABASE_URL_DOCKER="$TEST_DATABASE_URL" DATABASE_SSL=false docker compose up -d --wait --wait-timeout 120; echo "up_exit=$?"; docker compose ps --format "table {{.Service}}	{{.State}}	{{.Health}}	{{.Ports}}"; for c in $(docker compose ps -q); do docker inspect $c --format "{{.Name}} health={{.State.Health.Status}} last_probe_exit={{(index .State.Health.Log (len .State.Health.Log | print | len | printf \"%d\" | eq \"0\" | not | and 0)).ExitCode}}" 2>/dev/null || docker inspect $c --format "{{.Name}} health={{.State.Health.Status}}"; done; echo "--- host probes"; curl -s -w " http=%{http_code}
+" http://127.0.0.1:3000/health; curl -s -o /dev/null -w "web / http=%{http_code}
+" http://127.0.0.1:5173/; set -a; source .env; set +a; curl -s -w " http=%{http_code}
+" -H "authorization: Bearer $API_AUTH_TOKEN" http://127.0.0.1:3000/api/v1/status; curl -s -o /dev/null -w "status without token http=%{http_code}
+" http://127.0.0.1:3000/api/v1/scans; echo "--- scanner reachable from host?"; curl -s -m 2 -o /dev/null -w "http=%{http_code}
+" http://127.0.0.1:8000/health || echo "not published to host (expected: internal network only)"
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:37:03Z
+----
+ Network agentic-security-framework_internal  Creating
+ Network agentic-security-framework_internal  Created
+ Container agentic-security-framework-scanner-1  Creating
+ Container agentic-security-framework-scanner-1  Created
+ Container agentic-security-framework-api-1  Creating
+ Container agentic-security-framework-api-1  Created
+ Container agentic-security-framework-web-1  Creating
+ Container agentic-security-framework-web-1  Created
+ Container agentic-security-framework-scanner-1  Starting
+ Container agentic-security-framework-scanner-1  Started
+ Container agentic-security-framework-scanner-1  Waiting
+ Container agentic-security-framework-scanner-1  Healthy
+ Container agentic-security-framework-api-1  Starting
+ Container agentic-security-framework-api-1  Started
+ Container agentic-security-framework-api-1  Waiting
+ Container agentic-security-framework-api-1  Healthy
+ Container agentic-security-framework-web-1  Starting
+ Container agentic-security-framework-web-1  Started
+ Container agentic-security-framework-web-1  Waiting
+ Container agentic-security-framework-scanner-1  Waiting
+ Container agentic-security-framework-api-1  Waiting
+ Container agentic-security-framework-api-1  Healthy
+ Container agentic-security-framework-scanner-1  Healthy
+ Container agentic-security-framework-web-1  Healthy
+up_exit=0
+SERVICE   STATE     <no value>   PORTS
+api       running   healthy      127.0.0.1:3000->3000/tcp
+scanner   running   healthy      8000/tcp
+web       running   healthy      127.0.0.1:5173->8080/tcp
+/agentic-security-framework-api-1 health=healthy last_probe_exit=0
+/agentic-security-framework-scanner-1 health=healthy last_probe_exit=0
+/agentic-security-framework-web-1 health=healthy last_probe_exit=0
+--- host probes
+{"service":"api","status":"ok","version":"0.1.0"} http=200
+web / http=200
+{"api":{"service":"api","status":"ok","version":"0.1.0"},"scanner":{"service":"scanner","status":"ok","version":"0.1.0"}} http=200
+status without token http=401
+--- scanner reachable from host?
+http=000
+not published to host (expected: internal network only)
+----
+# finished: 2026-11-18T14:37:22Z
+# exit_code: 0
+# duration_seconds: 19.0
