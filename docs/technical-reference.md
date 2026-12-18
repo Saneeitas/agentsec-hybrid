@@ -21,6 +21,7 @@ All application routes except health/status require `Authorization: Bearer <API_
 | `GET /api/v1/targets` | List up to 100 targets |
 | `GET /api/v1/targets/:id` | Retrieve a target |
 | `PATCH /api/v1/targets/:id` | Update name/description |
+| `DELETE /api/v1/targets/:id` | Unregister a target and permanently delete its finished scans and reports; returns `{ "deletedScans": n }`. Returns `409 target_scan_active_cancel_first` if a scan is queued or running; unknown IDs return 404. The fixture can be registered again. |
 | `POST /api/v1/scans` | Queue deterministic, adaptive or hybrid job |
 | `GET /api/v1/scans` | List up to 100 jobs with reconstructed result |
 | `GET /api/v1/scans/:id` | Retrieve job/result |
@@ -125,4 +126,4 @@ Correlation uses `det-adaptive-map/v1`, not unrestricted text similarity. It pre
 
 ## Known interface limitations
 
-There is no OpenAPI publication, per-scan CSV download, target deletion, transition-history route, multi-user identity, dashboard laboratory page, M7 dashboard, database readiness endpoint, or administrative retention API.
+There is no OpenAPI publication, per-scan CSV download, transition-history route, multi-user identity, dashboard laboratory page, M7 dashboard, database readiness endpoint, or administrative retention API.

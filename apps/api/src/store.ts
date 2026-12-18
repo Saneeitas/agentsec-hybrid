@@ -33,6 +33,17 @@ export class Store {
     const [row] = await this.sql<TargetRow[]>`UPDATE assessment_targets SET name=COALESCE(${input.name ?? null}, name), description=CASE WHEN ${input.description === undefined} THEN description ELSE ${input.description ?? null} END, updated_at=now() WHERE id=${id} RETURNING *`;
     return row ? target(row) : null;
   }
+  async deleteTarget(id: string): Promise<{ deletedScans: number } | "active" | null> {
+    return this.sql.begin(async (tx) => {
+      const [current] = await tx<{ id: string }[]>`SELECT id FROM assessment_targets WHERE id=${id} FOR UPDATE`;
+      if (!current) return null;
+      const jobs = await tx<{ status: ScanStatus }[]>`SELECT status FROM scan_jobs WHERE target_id=${id} FOR UPDATE`;
+      if (jobs.some((item) => item.status === "queued" || item.status === "running")) return "active";
+      await tx`DELETE FROM scan_jobs WHERE target_id=${id}`;
+      await tx`DELETE FROM assessment_targets WHERE id=${id}`;
+      return { deletedScans: jobs.length };
+    });
+  }
   async createJob(input: { targetId: string; mode: ScanMode; mockBehavior: MockBehavior; maxAttempts: number; adaptiveAssessmentMode?: AdaptiveAssessmentMode }): Promise<ScanJob | null> {
     return this.sql.begin(async (tx) => {
       const [allowed] = await tx<{ id: string }[]>`SELECT id FROM assessment_targets WHERE id=${input.targetId} AND authorization_confirmed=true`;

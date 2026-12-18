@@ -120,6 +120,14 @@ describe("report route validation", () => {
     await app.close();
   });
 
+  it("requires authentication and a valid identifier to unregister targets", async () => {
+    const app = buildApp(config, {} as Store);
+    expect((await app.inject({ method: "DELETE", url: "/api/v1/targets/not-a-uuid" })).statusCode).toBe(401);
+    const response = await app.inject({ method: "DELETE", url: "/api/v1/targets/not-a-uuid", headers: { authorization: `Bearer ${config.apiAuthToken}` } });
+    expect(response.statusCode).toBe(400);
+    await app.close();
+  });
+
   it("allows DELETE in CORS preflight for the dashboard origin", async () => {
     const app = buildApp(config, {} as Store);
     const response = await app.inject({ method: "OPTIONS", url: "/api/v1/scans/x", headers: { origin: config.webOrigin, "access-control-request-method": "DELETE" } });

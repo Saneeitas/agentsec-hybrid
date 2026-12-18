@@ -256,4 +256,32 @@ suite("PostgreSQL scan orchestration", () => {
     expect(await store.getJob(queued.id)).toMatchObject({ status: "queued" });
     await app.close();
   });
+
+  it("unregisters a target with its finished scans and allows registering it again", async () => {
+    const created = await completedDeterministicJob();
+    const other = await completedDeterministicJob();
+    const fixtureRef = (await store.getTarget(created.targetId))!.fixtureRef;
+    const app = buildApp(testConfig, store);
+    const headers = { authorization: `Bearer ${testConfig.apiAuthToken}` };
+    const response = await app.inject({ method: "DELETE", url: `/api/v1/targets/${created.targetId}`, headers });
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual({ deletedScans: 1 });
+    expect(await store.getTarget(created.targetId)).toBeNull();
+    expect(await store.getJob(created.id)).toBeNull();
+    expect(await store.getJob(other.id)).not.toBeNull();
+    expect((await app.inject({ method: "DELETE", url: `/api/v1/targets/${created.targetId}`, headers })).statusCode).toBe(404);
+    expect((await store.createTarget({ name: "Again", fixtureRef })).fixtureRef).toBe(fixtureRef);
+    await app.close();
+  });
+
+  it("refuses to unregister a target with an active scan", async () => {
+    const queued = await targetAndJob();
+    const app = buildApp(testConfig, store);
+    const response = await app.inject({ method: "DELETE", url: `/api/v1/targets/${queued.targetId}`, headers: { authorization: `Bearer ${testConfig.apiAuthToken}` } });
+    expect(response.statusCode).toBe(409);
+    expect(response.json().error).toBe("target_scan_active_cancel_first");
+    expect(await store.getTarget(queued.targetId)).not.toBeNull();
+    expect(await store.getJob(queued.id)).toMatchObject({ status: "queued" });
+    await app.close();
+  });
 });
