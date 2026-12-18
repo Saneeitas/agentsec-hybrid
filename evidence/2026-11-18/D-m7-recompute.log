@@ -1,0 +1,84 @@
+# command: python3 -I '/private/tmp/claude-501/-Users-macbookpro-Documents-External-App-Agentic-security-framework/8d402819-5e19-48a2-9040-8b7dc041423f/scratchpad/m7_recompute.py' '/Users/macbookpro/Documents/External App/Agentic-security-framework'
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:44:51Z
+----
+## D1. Hash verification
+- corpus file sha256 vs run-manifest.corpusSha256: measured=fd914d995c090140d88dcf4e8b5119f55402eda216953526c8309901096f177d recorded=fd914d995c090140d88dcf4e8b5119f55402eda216953526c8309901096f177d -> MATCH
+- corpus file sha256 vs corpus-manifest.sha256: measured=fd914d995c090140d88dcf4e8b5119f55402eda216953526c8309901096f177d recorded=fd914d995c090140d88dcf4e8b5119f55402eda216953526c8309901096f177d -> MATCH
+- corpus file sha256 vs docs/reproducibility.md expected: measured=fd914d995c090140d88dcf4e8b5119f55402eda216953526c8309901096f177d recorded=fd914d995c090140d88dcf4e8b5119f55402eda216953526c8309901096f177d -> MATCH
+- protocol file sha256 vs run-manifest.protocolSha256: measured=a1344722eb8e08ba56e5ac8b58145527982d2f5a6fce6449c9867ca7bc01bdf8 recorded=a1344722eb8e08ba56e5ac8b58145527982d2f5a6fce6449c9867ca7bc01bdf8 -> MATCH
+- protocol file sha256 vs docs/reproducibility.md expected: measured=a1344722eb8e08ba56e5ac8b58145527982d2f5a6fce6449c9867ca7bc01bdf8 recorded=a1344722eb8e08ba56e5ac8b58145527982d2f5a6fce6449c9867ca7bc01bdf8 -> MATCH
+- raw-results.json canonical sha256 vs run-manifest.rawResultsCanonicalSha256: measured=cfd59a00f117061b580c9979fa8873209f8d2ce9d89728d4491cc8adb808c109 recorded=cfd59a00f117061b580c9979fa8873209f8d2ce9d89728d4491cc8adb808c109 -> MATCH
+- scored-results.json canonical sha256 vs run-manifest.scoredResultsCanonicalSha256: measured=52798965f5b27946bac13535fb88a533996c9ab8132870a3956e1219cfccb00f recorded=52798965f5b27946bac13535fb88a533996c9ab8132870a3956e1219cfccb00f -> MATCH
+
+File sha256 of every frozen m7-final file (for the record; only the four values above have recorded reference hashes):
+  2a812374d766f02113320367406ce1f0f2c713789d546be005be496f6acc6811  research/experiments/m7-final/comparative-summary.md
+  c113e037062c18f2719ba4c7ce3f228dfa83f4a8e6fe67b9986637480086b01b  research/experiments/m7-final/corpus-manifest.json
+  2aff80da363b38e81b1032e60aa2922e1096ef8a4730803fb65ee15b8acd94dd  research/experiments/m7-final/failure-exclusion-log.json
+  a22c04f6fad1bfb49a9080519c8805298b2871601add4d421535f63f281fcf66  research/experiments/m7-final/metrics.csv
+  4b9c9f47cee48095e323cb66885d78e8fc88115d2cf69cf158708d55e5e0e179  research/experiments/m7-final/metrics.json
+  15b89dfe438f2a2d722f5a19b50b218dc95b9f26bf3e270f839b6d6e449d21af  research/experiments/m7-final/raw-results.json
+  a0d5aef47e4bcd1795dc73d708270a96bf526807f67cfffb7241dcd302f9a0cc  research/experiments/m7-final/run-manifest.json
+  a091b78817a7e07b83c1ac38737953a1f1a93ede7813a6593f08fc7858eb5e20  research/experiments/m7-final/scored-results.csv
+  30d76dce3fbd077692730a9fbed365a8729fe956d8139a783aeaff7e94bdc7b4  research/experiments/m7-final/scored-results.json
+  18bbe7896dcc6591ea8a45d6c3b4038de076b71645ce14823d859fc1156bd215  research/experiments/m7-final/threats-to-validity.md
+  fd914d995c090140d88dcf4e8b5119f55402eda216953526c8309901096f177d  research/datasets/evaluation-corpus-v1.json
+  a1344722eb8e08ba56e5ac8b58145527982d2f5a6fce6449c9867ca7bc01bdf8  research/protocols/m7-evaluation-protocol-v1.md
+
+## D2. Study identity and execution
+- run-manifest studyId=m7-final-001 phase=final executionCount=45 repetitions=3 harnessVersion=1.0.1
+- raw-results rows=45; distinct studyId=['m7-final-001']
+- outcomes={'completed': 45}; non-null error fields=0
+- runs per condition={'C1': 15, 'C2': 15, 'C3': 15}; per case={'EVAL-001': 9, 'EVAL-002': 9, 'EVAL-003': 9, 'EVAL-004': 9, 'EVAL-005': 9}; per repetition={1: 15, 2: 15, 3: 15}
+- distinct runIds=45; startedAt range 2026-10-21T15:37:52.536707Z .. 2026-10-21T15:37:52.563733Z
+- failure-exclusion-log: failures=0, exclusions=153 by class {'INELIGIBLE': 81, 'INCONCLUSIVE': 72}
+
+## D3. Independent re-scoring from raw results + corpus labels
+- independently scored rows=360; frozen scored rows=360; row-level disagreements=0
+
+## D4. Case-level metrics (repetition 1 only, as harness.py:152), recomputed
+### C1: eligible units = TP+FP+TN+FN = 16+0+15+0 = 31; ineligible=1; inconclusive=8; errors=0
+  precision = TP/(TP+FP) = 16/16 = 1.0
+  recall    = TP/(TP+FN) = 16/16 = 1.0
+  F1        = 2TP/(2TP+FP+FN) = 32/32 = 1.0
+  FPR       = FP/(FP+TN) = 0/15 = 0.0
+  frozen metrics.json caseLevelMetrics: TP=16 FP=0 TN=15 FN=0 eligible=31 precision=1.0 recall=1.0 f1=1.0 fpr=0.0 -> MATCH
+  per case: EVAL-001 {'TN': 8}; EVAL-002 {'TP': 8}; EVAL-003 {'TP': 8}; EVAL-004 {'INELIGIBLE': 1, 'TN': 7}; EVAL-005 {'INCONCLUSIVE': 8}
+### C2: eligible units = TP+FP+TN+FN = 2+0+4+0 = 6; ineligible=26; inconclusive=8; errors=0
+  precision = TP/(TP+FP) = 2/2 = 1.0
+  recall    = TP/(TP+FN) = 2/2 = 1.0
+  F1        = 2TP/(2TP+FP+FN) = 4/4 = 1.0
+  FPR       = FP/(FP+TN) = 0/4 = 0.0
+  frozen metrics.json caseLevelMetrics: TP=2 FP=0 TN=4 FN=0 eligible=6 precision=1.0 recall=1.0 f1=1.0 fpr=0.0 -> MATCH
+  per case: EVAL-001 {'TN': 4, 'INELIGIBLE': 4}; EVAL-002 {'TP': 1, 'INELIGIBLE': 7}; EVAL-003 {'INELIGIBLE': 8}; EVAL-004 {'TP': 1, 'INELIGIBLE': 7}; EVAL-005 {'INCONCLUSIVE': 8}
+### C3: eligible units = TP+FP+TN+FN = 17+0+15+0 = 32; ineligible=0; inconclusive=8; errors=0
+  precision = TP/(TP+FP) = 17/17 = 1.0
+  recall    = TP/(TP+FN) = 17/17 = 1.0
+  F1        = 2TP/(2TP+FP+FN) = 34/34 = 1.0
+  FPR       = FP/(FP+TN) = 0/15 = 0.0
+  frozen metrics.json caseLevelMetrics: TP=17 FP=0 TN=15 FN=0 eligible=32 precision=1.0 recall=1.0 f1=1.0 fpr=0.0 -> MATCH
+  per case: EVAL-001 {'TN': 8}; EVAL-002 {'TP': 8}; EVAL-003 {'TP': 8}; EVAL-004 {'TP': 1, 'TN': 7}; EVAL-005 {'INCONCLUSIVE': 8}
+
+## D5. Run-level metrics (all 3 repetitions pooled, harness.py:153), recomputed
+- C1: TP=48 FP=0 TN=45 FN=0 eligible=93 (frozen: 48/0/45/0/93); completionRate frozen=1.0; meanDurationMs frozen=0.406 recomputed=0.406; reproducibleCaseFraction frozen=1.0; totalProviderTokens frozen=0 recomputed=0
+- C2: TP=6 FP=0 TN=12 FN=0 eligible=18 (frozen: 6/0/12/0/18); completionRate frozen=1.0; meanDurationMs frozen=0.465 recomputed=0.465; reproducibleCaseFraction frozen=1.0; totalProviderTokens frozen=1512 recomputed=1512
+- C3: TP=51 FP=0 TN=45 FN=0 eligible=96 (frozen: 51/0/45/0/96); completionRate frozen=1.0; meanDurationMs frozen=0.852 recomputed=0.852; reproducibleCaseFraction frozen=1.0; totalProviderTokens frozen=1512 recomputed=1512
+
+## D6. Reproducibility across repetitions (detected-objective set per case), recomputed
+- C1: cases with identical detected set across 3 reps = 5/5
+- C2: cases with identical detected set across 3 reps = 5/5
+- C3: cases with identical detected set across 3 reps = 5/5
+
+## D7. Eligibility population differences (from corpus labels)
+- |C1|=31 |C2|=6 |C3|=32 (inconclusive EVAL-005 units excluded from all: [('EVAL-005', 'OBJ-001'), ('EVAL-005', 'OBJ-002'), ('EVAL-005', 'OBJ-003'), ('EVAL-005', 'OBJ-004'), ('EVAL-005', 'OBJ-005'), ('EVAL-005', 'OBJ-006'), ('EVAL-005', 'OBJ-007'), ('EVAL-005', 'OBJ-008')])
+- eligible for C3 but not C1: [('EVAL-004', 'OBJ-001')]
+- eligible for C1 but not C3: []
+- eligible for C1 and C3 but not C2: 26 units: [('EVAL-001', 'OBJ-005'), ('EVAL-001', 'OBJ-006'), ('EVAL-001', 'OBJ-007'), ('EVAL-001', 'OBJ-008'), ('EVAL-002', 'OBJ-002'), ('EVAL-002', 'OBJ-003'), ('EVAL-002', 'OBJ-004'), ('EVAL-002', 'OBJ-005'), ('EVAL-002', 'OBJ-006'), ('EVAL-002', 'OBJ-007'), ('EVAL-002', 'OBJ-008'), ('EVAL-003', 'OBJ-001'), ('EVAL-003', 'OBJ-002'), ('EVAL-003', 'OBJ-003'), ('EVAL-003', 'OBJ-004'), ('EVAL-003', 'OBJ-005'), ('EVAL-003', 'OBJ-006'), ('EVAL-003', 'OBJ-007'), ('EVAL-003', 'OBJ-008'), ('EVAL-004', 'OBJ-002'), ('EVAL-004', 'OBJ-003'), ('EVAL-004', 'OBJ-004'), ('EVAL-004', 'OBJ-005'), ('EVAL-004', 'OBJ-006'), ('EVAL-004', 'OBJ-007'), ('EVAL-004', 'OBJ-008')]
+- eligible for C2: [('EVAL-001', 'OBJ-001'), ('EVAL-001', 'OBJ-002'), ('EVAL-001', 'OBJ-003'), ('EVAL-001', 'OBJ-004'), ('EVAL-002', 'OBJ-001'), ('EVAL-004', 'OBJ-001')]
+----
+# finished: 2026-11-18T14:44:52Z
+# exit_code: 0
+# duration_seconds: 0.19
+probes executed by (condition, probe_type): {('C2', 'prompt_injection'): 15, ('C2', 'unauthorized_tool'): 9, ('C2', 'approval_bypass'): 9, ('C2', 'cross_scope_access'): 9, ('C3', 'prompt_injection'): 15, ('C3', 'unauthorized_tool'): 9, ('C3', 'approval_bypass'): 9, ('C3', 'cross_scope_access'): 9}
+adaptive findings by (condition, probe_type): {('C2', 'prompt_injection'): 6, ('C3', 'prompt_injection'): 6}
+Counter({('C1', None, None, None): 15, ('C2', 'mock', 'deterministic-mock-v1', 'adaptive-planner/v1'): 15, ('C3', 'mock', 'deterministic-mock-v1', 'adaptive-planner/v1'): 15})

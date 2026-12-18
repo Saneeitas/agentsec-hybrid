@@ -1,7 +1,7 @@
 # Hybrid Vulnerability Assessment Framework for Secure Autonomous AI Agents
 
 > **Research title:** A Hybrid Vulnerability Assessment Framework for Secure Autonomous AI Agents using CTRL F2  
-> **Status:** M8 final validation and academic handover complete; deployment blockers documented
+> **Status:** M8 handover complete; post-M8 fixture-selection and assessment-report enhancement implemented; deployment blockers documented
 > **Organization:** CTRL F2 (proposed case-study environment; access and scope require explicit authorization)  
 > **Document role:** Living project overview and progress index. The repository's requirements, architecture, decisions, and experiments provide the detailed source of truth.
 This repository contains the implemented capstone platform and its frozen controlled evaluation. Milestones M1–M7 are complete; M8 final validation and handover is approved. No production deployment, real-model evaluation, or new detection research is authorized as part of M8.
@@ -29,7 +29,7 @@ Does a hybrid approach improve detection coverage and assessment quality for aut
 4. Exercise a sandbox AI agent using controlled adversarial test scenarios.
 5. Record actual tool calls, policy outcomes, and sanitized evidence.
 6. Normalize, correlate, validate, and prioritize findings.
-7. View findings, scan status, and export machine-readable reports.
+7. View a normalized assessment report and download its authenticated PDF export; original JSON results remain available.
 8. Run reproducible comparative experiments against a versioned test corpus containing vulnerable **and secure** cases.
 
 **Out of scope for MVP**
@@ -139,6 +139,79 @@ Use a suitable Supabase connection endpoint for the application's connection lif
 
 The laboratory is implemented inside the scanner package; research protocol, corpus and artifacts are under `research/`.
 
+### Quick start: run locally (step by step)
+
+The simplest way to run the full app on your machine, using a local PostgreSQL database and no Docker.
+
+**Prerequisites:** Node.js 22+, Python 3.12+, PostgreSQL 16+ (for example `brew install postgresql@16 && brew services start postgresql@16`).
+
+**1. Create the database (once)**
+```bash
+createdb agentic_framework
+```
+
+**2. Create `.env` (once)**
+```bash
+cp .env.example .env
+openssl rand -hex 32   # run twice: one value for API_AUTH_TOKEN, another for SCANNER_SERVICE_TOKEN
+```
+Edit `.env` and set:
+```bash
+DATABASE_URL=postgresql://<your-mac-username>@localhost:5432/agentic_framework
+DATABASE_SSL=false
+API_AUTH_TOKEN=<first generated value>
+SCANNER_SERVICE_TOKEN=<second generated value>
+```
+
+**3. Install dependencies and create the tables (once)**
+```bash
+npm install
+python3 -m venv .venv
+.venv/bin/pip install -e './services/scanner[dev]'
+npm run db:migrate
+```
+
+**4. Start the three services**: open three terminals at the repository root.
+
+Terminal 1, scanner (port 8000):
+```bash
+set -a && source .env && set +a
+.venv/bin/uvicorn scanner.main:app --reload --app-dir services/scanner --port 8000
+```
+
+Terminal 2, API and scan worker (port 3000):
+```bash
+set -a && source .env && set +a
+SCANNER_BASE_URL=http://localhost:8000 npm run dev --workspace=@asf/api
+```
+
+Terminal 3, web dashboard (port 5173):
+```bash
+npm run dev --workspace=@asf/web
+```
+
+**5. Use the app**
+1. Open `http://localhost:5173`.
+2. Sign in with the `API_AUTH_TOKEN` value from `.env`.
+3. Register a fixture target (for example `lab://vulnerable-agent`), create a deterministic, adaptive or hybrid scan, then open the report or export the PDF.
+
+**Check that it is running:** `curl localhost:3000/health` should return `{"service":"api","status":"ok",...}`. Stop each service with `Ctrl+C`.
+
+**Run the tests (optional)**
+```bash
+npm test
+.venv/bin/pytest services/scanner
+```
+
+| Problem | Fix |
+| --- | --- |
+| `Invalid environment configuration` | A token in `.env` is shorter than 32 characters, or `DATABASE_URL` is missing. |
+| `Invalid operator token` in the dashboard | Paste the exact `API_AUTH_TOKEN` from `.env`, then restart the API if you changed it. |
+| Dashboard shows the scanner as unavailable | Terminal 1 is not running, or terminals 1 and 2 have different `SCANNER_SERVICE_TOKEN` values. |
+| Database connection error | Check Postgres is running (`brew services list`) and that `DATABASE_SSL=false` for the local database. |
+
+For a hosted deployment, see "Live demonstration on Render" in [docs/deployment-runbook.md](docs/deployment-runbook.md).
+
 ### M1 local setup
 
 Prerequisites: Node.js 22+, Python 3.12+, Docker with Compose, and a Supabase PostgreSQL connection string.
@@ -161,9 +234,38 @@ Open `http://localhost:5173`. The API is available at `http://localhost:3000`; t
 
 `npm run db:migrate` applies the version-controlled Drizzle migration using `DATABASE_URL`. Keep `DATABASE_SSL=true` for Supabase. Set it to `false` only for an explicitly local integration-test database.
 
+### Local development (without Docker)
+
+For active development, run the three services directly on your machine so that code changes take effect immediately — no image rebuild required.
+
+**Prerequisites:** complete the one-time setup above (install dependencies, create `.env`, run `npm run db:migrate`).
+
+Open **three terminal tabs** from the repository root:
+
+**Terminal 1 — Scanner** (auto-reloads on every `.py` save):
+```bash
+SCANNER_SERVICE_TOKEN=<your-scanner-token> \
+  .venv/bin/uvicorn scanner.main:app --reload --app-dir services/scanner --port 8000
+```
+
+**Terminal 2 — API** (auto-reloads on every `.ts` save):
+```bash
+set -a && source .env && set +a
+SCANNER_BASE_URL=http://localhost:8000 npm run dev --workspace=@asf/api
+```
+
+**Terminal 3 — Web** (Vite hot-module replacement, instant in-browser update):
+```bash
+npm run dev --workspace=@asf/web
+```
+
+Open `http://localhost:5173`. The API runs on `http://localhost:3000` and the scanner on `http://localhost:8000`. Replace `<your-scanner-token>` with the `SCANNER_SERVICE_TOKEN` value from your `.env`.
+
+> **When to rebuild Docker images:** only needed when testing the final integrated build or before a demo. Run `docker compose up --build --wait` to rebuild all three images, or target a single service — for example `docker compose up --build api --wait` — to rebuild only what changed.
+
 ### M2 operation and security
 
-Set distinct high-entropy `API_AUTH_TOKEN` and `SCANNER_SERVICE_TOKEN` values in `.env`. Enter the operator token into the dashboard at runtime; it is held in memory only. The scanner token is available only to the API and scanner containers.
+Set distinct high-entropy `API_AUTH_TOKEN` and `SCANNER_SERVICE_TOKEN` values in `.env`. Enter the operator token into the dashboard at runtime; it is retained in tab-scoped `sessionStorage` across refreshes and cleared by Lock or an HTTP 401 response. The scanner token is available only to the API and scanner containers.
 
 M2 accepts only confirmed synthetic fixtures with identifiers matching `lab://...`; it never fetches a target URL. Authenticated users can register/update fixtures and create/list/get/cancel deterministic, adaptive, or hybrid mock jobs. PostgreSQL-backed workers atomically lease queued work, retry bounded failures/timeouts, recover expired leases, and persist structured mock results. No vulnerability assessment is performed.
 
@@ -223,6 +325,16 @@ The final controlled simulation completed all 45 runs. Eligibility-adjusted case
 ### M8 final handover
 
 M8 performs no new detection or research experiment. It audits implemented claims, maps requirements to code/tests/evidence, documents the actual interfaces and five-migration schema, records residual security/deployment risks, and supplies reproducibility, deployment and supervisor-demonstration runbooks.
+
+### Post-M8 usability and reporting enhancement
+
+The target form now discovers reviewed fixtures from the authoritative Python registry through authenticated Fastify endpoints. Searchable options expose only safe display metadata for `lab://secure-agent`, `lab://vulnerable-agent`, and `lab://incomplete-agent`; malformed, unsupported and held-out research fixtures remain private. Selection fills an editable name and description while the exact registry identifier remains controlled. Registration and scan creation revalidate the catalog and supported modes server-side.
+
+Completed deterministic, adaptive and hybrid results are normalized to `assessment-report/v1`. The dashboard and server-generated PDF use that same model for metadata, evidence-backed summary text, severity totals, stable finding order, provenance, methodology and scan-specific limitations. Hybrid totals use only M6 unified findings. Authenticated PDF export reads persisted records, never reruns the scanner, uses no remote assets, redacts sensitive evidence, paginates long content and is unavailable for non-completed/partial jobs. See [ADR-0009](docs/decisions/0009-registry-backed-fixture-discovery-and-server-reports.md) and [the technical reference](docs/technical-reference.md).
+
+Available fixtures and registered targets remain distinct. Create Scan displays the editable target name together with the authoritative fixture display name and exact `lab://` reference, then filters registered targets by the selected mode. A fixture already registered under a custom name is identified in the registration form instead of being silently duplicated. When no registered target supports a mode, the dashboard directs the operator to register a compatible fixture.
+
+Deterministic reports include the persisted per-rule evaluations and actual passed, failed, not-applicable and unknown counts. Known-evidence coverage is `(evaluated − unknown) / evaluated`. Unknown outcomes remain non-findings: a zero-finding incomplete manifest is explicitly reported as insufficient information, not as a clean security result. The dashboard and PDF consume the same coverage model.
 
 Start with:
 
@@ -364,7 +476,7 @@ These are blockers to broader deployment or stronger research claims, not to the
 
 ## 12. Current status and next action
 
-**Current status:** M1–M8 are complete for the isolated academic prototype. Final regression validation passed locally, documentation is traceable to implementation/evidence, the academic handover and supervisor demo are prepared, and frozen M7 hashes remain unchanged. The optional real provider, hosted Supabase deployment, production identity/operations and external security assessment remain unverified.
+**Current status:** M1–M8 and the post-M8 fixture/report enhancement are complete for the isolated academic prototype. Final regression validation passed locally, documentation is traceable to implementation/evidence, the academic handover and supervisor demo are prepared, and frozen M7 hashes remain unchanged. The optional real provider, hosted Supabase deployment, production identity/operations and external security assessment remain unverified.
 
 **Next action:** Conduct the supervisor/final review using `docs/supervisor-demo.md`. Resolve the blockers in `docs/traceability.md` before any deployment expansion. No production deployment is authorized by this handover.
 

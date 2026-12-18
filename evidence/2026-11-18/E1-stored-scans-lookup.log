@@ -1,0 +1,16 @@
+# command: cd apps/api && set -a && source ../../.env && set +a && node .e1-tmp.mjs; rm -f .e1-tmp.mjs
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:35:49Z
+----
+== DATABASE_URL: host=localhost port=5432 db=agentic_framework
+scan_jobs total rows: 0
+e5409058-f5ce-4378-bb80-0b5dab35cce0: NOT FOUND
+69895e27-c228-4379-a2c1-1a65107f0629: NOT FOUND
+== DATABASE_URL_DOCKER: host=host.docker.internal port=5432 db=agentic_framework
+scan_jobs total rows: 0
+e5409058-f5ce-4378-bb80-0b5dab35cce0: NOT FOUND
+69895e27-c228-4379-a2c1-1a65107f0629: NOT FOUND
+----
+# finished: 2026-11-18T14:35:49Z
+# exit_code: 0
+# duration_seconds: 0.33

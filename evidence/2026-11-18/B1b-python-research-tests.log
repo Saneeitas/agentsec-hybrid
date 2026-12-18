@@ -1,0 +1,9 @@
+# command: ls research/evaluation; find research -name "test_*.py"
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:33:05Z
+----
+run_evaluation.py
+----
+# finished: 2026-11-18T14:33:06Z
+# exit_code: 0
+# duration_seconds: 0.13

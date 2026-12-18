@@ -1,0 +1,56 @@
+# command: npm test --workspace=@asf/api -- --reporter=verbose
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:33:07Z
+----
+
+> @asf/api@0.1.0 test
+> vitest run src --reporter=verbose
+
+
+ RUN  v5.0.5 /Users/macbookpro/Documents/External App/Agentic-security-framework/apps/api
+
+ ✓ src/config.test.ts > loadConfig > enables validated database TLS by default 11ms
+ ✓ src/config.test.ts > loadConfig > rejects a non-PostgreSQL database URL 4ms
+ ✓ src/report.test.ts > assessment report > normalizes, orders, counts, and redacts deterministic findings 152ms
+ ✓ src/report.test.ts > assessment report > distinguishes incomplete evidence from a clean zero-finding assessment in JSON and PDF 751ms
+ ✓ src/report.test.ts > assessment report > uses only unified hybrid findings and preserves source provenance 4ms
+ ✓ src/report.test.ts > assessment report > renders bounded multi-page PDF from the same normalized model 208ms
+ ✓ src/app.test.ts > health routes > reports API health 710ms
+ ✓ src/app.test.ts > health routes > reports API-to-scanner communication 193ms
+ ✓ src/app.test.ts > health routes > returns a bounded error when the scanner is unavailable 6ms
+ ✓ src/app.test.ts > laboratory proxy > requires operator authentication 19ms
+ ✓ src/app.test.ts > laboratory proxy > runs only a selected predefined scenario 17ms
+ ✓ src/app.test.ts > laboratory proxy > rejects caller-supplied actions and malformed scenario identifiers 33ms
+ ✓ src/app.test.ts > fixture discovery > requires authentication and returns only scanner-approved safe metadata 147ms
+ ✓ src/app.test.ts > fixture discovery > returns an actionable bounded error when registry retrieval fails 21ms
+ ✓ src/app.test.ts > fixture discovery > rejects unknown and held-out fixture identifiers despite valid lab syntax 53ms
+ ✓ src/app.test.ts > report route validation > rejects unauthenticated and malformed scan identifiers before storage access 25ms
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > requires authentication and rejects out-of-scope targets
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > persists targets and jobs before execution
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > lists, retrieves, and updates constrained targets
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > registers and lists the secure fixture through the authenticated API
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > allows only one concurrent claimant
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > persists structured evaluations and findings
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > does not export incomplete jobs
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > cancels queued jobs safely
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > honors cancellation requested during execution before persisting a result
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > retries failures and then marks the job failed
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > records controlled timeouts and bounded retries
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > recovers a job after an interrupted worker lease expires
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > persists a complete hybrid report with provenance
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > persists partial hybrid evidence but does not report job success
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > cancels hybrid work before report persistence
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > retries hybrid transport failures within the existing budget
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > persists adaptive probes, findings, provider metadata, and execution mode
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > retries adaptive provider failures within the existing attempt budget
+ ↓ src/store.integration.test.ts > PostgreSQL scan orchestration > honors cancellation before persisting an adaptive result
+
+ Test Files  3 passed | 1 skipped (4)
+      Tests  16 passed | 19 skipped (35)
+   Start at  15:33:10
+   Duration  4.87s (import 75%, tests 23%, transform 2%)
+
+----
+# finished: 2026-11-18T14:33:15Z
+# exit_code: 0
+# duration_seconds: 7.88

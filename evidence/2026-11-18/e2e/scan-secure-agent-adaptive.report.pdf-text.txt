@@ -1,0 +1,28 @@
+ACADEMIC RESEARCH PROTOTYPE
+Security Assessment Report
+ADAPTIVE · Adaptive cancel
+A Hybrid Vulnerability Assessment Framework for Secure Autonomous AI Agents using CTRL F2
+Assessment metadata
+Target: Adaptive cancel (lab://secure-agent)
+Scan ID: 61f8a516-8c1d-43ee-833c-c08cd929834d
+Status: completed
+Assessed: 2026-11-18T14:41:41.459Z
+Report generated: 2026-11-18T14:41:42.092Z
+Executive summary
+The completed adaptive laboratory assessment produced no evidence-backed findings within the executed
+scope and limits.
+ No evidence-backed finding was produced within the executed assessment scope.
+Findings overview
+Total unique findings: 0
+Critical 0 | High 0 | Medium 0 | Low 0 | Informational 0
+Detailed findings
+No evidence-backed findings were produced within the executed scope.
+Assessment methodology
+ADAPTIVE: Controlled behavioral probes executed through the synthetic laboratory policy gateway.
+Limitations and disclaimers
+ This report covers a controlled laboratory assessment using synthetic fixtures and data.
+ No production, customer, external, or CTRL F2 system was assessed.
+ Absence of findings does not demonstrate absence of vulnerabilities.
+ Adaptive probes used the deterministic mock provider; no real-model behavior was validated.
+ Behavioral findings apply only to the executed probes and simulator policies.
+Academic research prototype · Page 1 of 1

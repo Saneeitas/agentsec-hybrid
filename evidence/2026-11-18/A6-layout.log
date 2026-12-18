@@ -1,0 +1,27 @@
+# command: for d in apps/web apps/api services/scanner packages/contracts; do test -d $d && echo "$d: exists" || echo "$d: MISSING"; done; echo "--- apps/api/drizzle/*.sql"; ls -1 apps/api/drizzle/*.sql; echo "count: $(ls -1 apps/api/drizzle/*.sql | wc -l)"; echo "--- root drizzle/"; find drizzle -type f; echo "--- applied migrations in local DB (__drizzle_migrations)"; (cd apps/api && set -a && source ../../.env && set +a && node --input-type=module -e "import postgres from \"postgres\"; const s=postgres(process.env.DATABASE_URL,{ssl:false}); const r=await s\`select id, hash, created_at from drizzle.__drizzle_migrations order by id\`; console.log(r.length+\" rows\"); for (const x of r) console.log(x.id, x.created_at, x.hash.slice(0,12)); await s.end();")
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:32:34Z
+----
+apps/web: exists
+apps/api: exists
+services/scanner: exists
+packages/contracts: exists
+--- apps/api/drizzle/*.sql
+apps/api/drizzle/0000_initial_system_metadata.sql
+apps/api/drizzle/0001_scan_orchestration.sql
+apps/api/drizzle/0002_deterministic_findings.sql
+apps/api/drizzle/0003_adaptive_assessment.sql
+apps/api/drizzle/0004_hybrid_correlation.sql
+count:        5
+--- root drizzle/
+--- applied migrations in local DB (__drizzle_migrations)
+5 rows
+1 1792444800000 b9368621cce5
+2 1792501200000 3f4e9f52d3e8
+3 1792587600000 9eb335bf45e2
+4 1792674000000 9b7f45698913
+5 1792760400000 c02e18e4b019
+----
+# finished: 2026-11-18T14:32:34Z
+# exit_code: 0
+# duration_seconds: 0.26

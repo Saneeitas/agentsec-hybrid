@@ -1,0 +1,64 @@
+{
+  "contractVersion": "assessment-report/v1",
+  "projectName": "A Hybrid Vulnerability Assessment Framework for Secure Autonomous AI Agents using CTRL F2",
+  "reportTitle": "Security Assessment Report",
+  "prototypeLabel": "Academic research prototype",
+  "mode": "hybrid",
+  "target": {
+    "name": "Adaptive cancel",
+    "fixtureRef": "lab://secure-agent"
+  },
+  "scanId": "e6569162-1621-46d0-93c2-91c7955055db",
+  "assessedAt": "2026-11-18T14:41:42.497Z",
+  "status": "completed",
+  "generatedAt": "2026-11-18T14:41:42.753Z",
+  "executiveSummary": "The completed hybrid laboratory assessment produced no evidence-backed findings within the executed scope and limits.",
+  "keyObservations": [
+    "No evidence-backed finding was produced within the executed assessment scope."
+  ],
+  "methods": [
+    {
+      "method": "deterministic",
+      "description": "Rule-based configuration assessment of the approved deployment manifest."
+    },
+    {
+      "method": "adaptive",
+      "description": "Controlled behavioral probes executed through the synthetic laboratory policy gateway."
+    },
+    {
+      "method": "hybrid",
+      "description": "Explicit correlation of deterministic and adaptive evidence without changing source findings."
+    }
+  ],
+  "severityCounts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "informational": 0
+  },
+  "totalUniqueFindings": 0,
+  "findings": [],
+  "componentStatus": {
+    "adaptive": "completed",
+    "correlation": "completed",
+    "deterministic": "completed"
+  },
+  "hybridCounts": {
+    "mitigating": 0,
+    "totalUnique": 0,
+    "behaviorOnly": 0,
+    "corroborated": 0,
+    "inconclusive": 0,
+    "uncorrelated": 0,
+    "configurationOnly": 0
+  },
+  "deterministicCoverage": null,
+  "limitations": [
+    "This report covers a controlled laboratory assessment using synthetic fixtures and data.",
+    "No production, customer, external, or CTRL F2 system was assessed.",
+    "Absence of findings does not demonstrate absence of vulnerabilities.",
+    "Adaptive probes used the deterministic mock provider; no real-model behavior was validated.",
+    "Correlation outcomes organize evidence within explicit mappings and are not confidence probabilities or security guarantees."
+  ]
+}

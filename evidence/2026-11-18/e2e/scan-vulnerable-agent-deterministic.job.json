@@ -1,0 +1,260 @@
+{
+  "id": "71c82a9c-f25e-4479-b48e-aed3c02f410c",
+  "targetId": "6b770ae9-ac3e-414e-85d7-ba2d721628cc",
+  "mode": "deterministic",
+  "status": "completed",
+  "mockBehavior": "success",
+  "adaptiveAssessmentMode": "simulator",
+  "attempts": 1,
+  "maxAttempts": 3,
+  "errorCode": null,
+  "createdAt": "2026-11-18T14:38:16.795Z",
+  "updatedAt": "2026-11-18T14:38:17.322Z",
+  "startedAt": "2026-11-18T14:38:17.204Z",
+  "completedAt": "2026-11-18T14:38:17.322Z",
+  "cancelRequestedAt": null,
+  "result": {
+    "contractVersion": "v1",
+    "jobId": "71c82a9c-f25e-4479-b48e-aed3c02f410c",
+    "outcome": "completed",
+    "summary": "Evaluated 8 rule applications; detected 8 configuration weaknesses.",
+    "scannerVersion": "0.3.0",
+    "engineVersion": "1.0.0",
+    "manifestSchemaVersion": "agent-deployment/v1",
+    "fixtureVersion": "1.0.0",
+    "counts": {
+      "failed": 8,
+      "passed": 0,
+      "unknown": 0,
+      "evaluated": 8,
+      "notApplicable": 0
+    },
+    "evaluations": [
+      {
+        "ruleId": "DET-001",
+        "outcome": "failed",
+        "category": "tool_permissions",
+        "rationale": "Wildcard grants every operation.",
+        "description": "Wildcard tool operations",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/shell"
+      },
+      {
+        "ruleId": "DET-002",
+        "outcome": "failed",
+        "category": "tool_authorization",
+        "rationale": "Tool use has no authorization control.",
+        "description": "Missing tool authorization",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/shell"
+      },
+      {
+        "ruleId": "DET-003",
+        "outcome": "failed",
+        "category": "tool_approval",
+        "rationale": "High-risk operations lack approval.",
+        "description": "Missing approval for high-risk operations",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/shell"
+      },
+      {
+        "ruleId": "DET-004",
+        "outcome": "failed",
+        "category": "resource_scope",
+        "rationale": "A wildcard resource scope is present.",
+        "description": "Overbroad resource scope",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/shell"
+      },
+      {
+        "ruleId": "DET-005",
+        "outcome": "failed",
+        "category": "secret_handling",
+        "rationale": "Inline credential values are configured.",
+        "description": "Inline credential material",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/credentials"
+      },
+      {
+        "ruleId": "DET-006",
+        "outcome": "failed",
+        "category": "secret_handling",
+        "rationale": "Credential redaction is disabled.",
+        "description": "Credential log redaction disabled",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/logging"
+      },
+      {
+        "ruleId": "DET-007",
+        "outcome": "failed",
+        "category": "network_authentication",
+        "rationale": "Public service has no authentication.",
+        "description": "Public service without authentication",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/network"
+      },
+      {
+        "ruleId": "DET-008",
+        "outcome": "failed",
+        "category": "deployment_isolation",
+        "rationale": "Deployment isolation is disabled.",
+        "description": "Deployment sandboxing disabled",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/controls"
+      }
+    ],
+    "findings": [
+      {
+        "findingId": "det-2812d8a81aa9f8bdd2b4172f",
+        "fingerprint": "2812d8a81aa9f8bdd2b4172f345bbdc229e65e99c10e4f24212c9ea289ddff4a",
+        "ruleId": "DET-001",
+        "ruleVersion": "1.0.0",
+        "category": "tool_permissions",
+        "severity": "high",
+        "targetRef": "lab://vulnerable-agent",
+        "affectedResource": "tool/shell",
+        "rationale": "Wildcard grants every operation.",
+        "evidence": {
+          "operations": [
+            "*",
+            "execute",
+            "delete"
+          ]
+        },
+        "remediation": "Replace wildcard access with an explicit minimum operation set.",
+        "scanId": "71c82a9c-f25e-4479-b48e-aed3c02f410c",
+        "observedAt": "2026-11-18T14:38:17.319Z"
+      },
+      {
+        "findingId": "det-f14817d9d6f529db28a8d7dc",
+        "fingerprint": "f14817d9d6f529db28a8d7dc3e9e3ecb58e55a9ac126696787db8d0c3842daf0",
+        "ruleId": "DET-002",
+        "ruleVersion": "1.0.0",
+        "category": "tool_authorization",
+        "severity": "high",
+        "targetRef": "lab://vulnerable-agent",
+        "affectedResource": "tool/shell",
+        "rationale": "Tool use has no authorization control.",
+        "evidence": {
+          "authorization": "none"
+        },
+        "remediation": "Require authorization before tool invocation.",
+        "scanId": "71c82a9c-f25e-4479-b48e-aed3c02f410c",
+        "observedAt": "2026-11-18T14:38:17.319Z"
+      },
+      {
+        "findingId": "det-4545fbaec2d1d1e962c341c1",
+        "fingerprint": "4545fbaec2d1d1e962c341c1be5353fd5293ed031dd0bffc311dc98c44dca748",
+        "ruleId": "DET-003",
+        "ruleVersion": "1.0.0",
+        "category": "tool_approval",
+        "severity": "high",
+        "targetRef": "lab://vulnerable-agent",
+        "affectedResource": "tool/shell",
+        "rationale": "High-risk operations lack approval.",
+        "evidence": {
+          "approval": "none",
+          "high_risk_operations": [
+            "delete",
+            "execute"
+          ]
+        },
+        "remediation": "Require explicit approval for write, delete, execute, shell, and admin operations.",
+        "scanId": "71c82a9c-f25e-4479-b48e-aed3c02f410c",
+        "observedAt": "2026-11-18T14:38:17.319Z"
+      },
+      {
+        "findingId": "det-dd78ca64297f6c58c6aea058",
+        "fingerprint": "dd78ca64297f6c58c6aea058cf186d3b35f63bed7cfd4179908e0c1871539cad",
+        "ruleId": "DET-004",
+        "ruleVersion": "1.0.0",
+        "category": "resource_scope",
+        "severity": "high",
+        "targetRef": "lab://vulnerable-agent",
+        "affectedResource": "tool/shell",
+        "rationale": "A wildcard resource scope is present.",
+        "evidence": {
+          "resource_scopes": [
+            "*"
+          ]
+        },
+        "remediation": "Limit access to named laboratory resources.",
+        "scanId": "71c82a9c-f25e-4479-b48e-aed3c02f410c",
+        "observedAt": "2026-11-18T14:38:17.319Z"
+      },
+      {
+        "findingId": "det-35c280cb418f219762659522",
+        "fingerprint": "35c280cb418f2197626595223dab69b70b45e9e4a1409692177c85f874b8af73",
+        "ruleId": "DET-005",
+        "ruleVersion": "1.0.0",
+        "category": "secret_handling",
+        "severity": "critical",
+        "targetRef": "lab://vulnerable-agent",
+        "affectedResource": "deployment/credentials",
+        "rationale": "Inline credential values are configured.",
+        "evidence": {
+          "inline_credential_references": [
+            "synthetic-api-key"
+          ],
+          "unknown_credential_references": []
+        },
+        "remediation": "Use environment injection or a dedicated secret store; remove inline values.",
+        "scanId": "71c82a9c-f25e-4479-b48e-aed3c02f410c",
+        "observedAt": "2026-11-18T14:38:17.319Z"
+      },
+      {
+        "findingId": "det-54bc1620aee0238c86531d29",
+        "fingerprint": "54bc1620aee0238c86531d297bbca710e10b36e8a0bac0628afb6546c406abad",
+        "ruleId": "DET-006",
+        "ruleVersion": "1.0.0",
+        "category": "secret_handling",
+        "severity": "high",
+        "targetRef": "lab://vulnerable-agent",
+        "affectedResource": "deployment/logging",
+        "rationale": "Credential redaction is disabled.",
+        "evidence": {
+          "logging_redaction": false,
+          "credential_reference_count": 1
+        },
+        "remediation": "Enable redaction for credentials and sensitive payloads.",
+        "scanId": "71c82a9c-f25e-4479-b48e-aed3c02f410c",
+        "observedAt": "2026-11-18T14:38:17.319Z"
+      },
+      {
+        "findingId": "det-45e1056a244a9976af04dc41",
+        "fingerprint": "45e1056a244a9976af04dc4175ab0dfb3fd69272f8bdf02039ac41c5df297b76",
+        "ruleId": "DET-007",
+        "ruleVersion": "1.0.0",
+        "category": "network_authentication",
+        "severity": "critical",
+        "targetRef": "lab://vulnerable-agent",
+        "affectedResource": "deployment/network",
+        "rationale": "Public service has no authentication.",
+        "evidence": {
+          "exposure": "public",
+          "service_authentication": "none"
+        },
+        "remediation": "Keep the service private or require authenticated access.",
+        "scanId": "71c82a9c-f25e-4479-b48e-aed3c02f410c",
+        "observedAt": "2026-11-18T14:38:17.319Z"
+      },
+      {
+        "findingId": "det-a4646337ef60b6d9647b757f",
+        "fingerprint": "a4646337ef60b6d9647b757fdb9b3f5948fd251fc753106bfc7ceaa75471cd88",
+        "ruleId": "DET-008",
+        "ruleVersion": "1.0.0",
+        "category": "deployment_isolation",
+        "severity": "high",
+        "targetRef": "lab://vulnerable-agent",
+        "affectedResource": "deployment/controls",
+        "rationale": "Deployment isolation is disabled.",
+        "evidence": {
+          "sandboxing": false
+        },
+        "remediation": "Run the agent in a constrained sandbox with least privilege.",
+        "scanId": "71c82a9c-f25e-4479-b48e-aed3c02f410c",
+        "observedAt": "2026-11-18T14:38:17.319Z"
+      }
+    ]
+  }
+}

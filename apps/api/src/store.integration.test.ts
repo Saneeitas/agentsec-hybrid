@@ -43,6 +43,20 @@ suite("PostgreSQL scan orchestration", () => {
     expect(await store.updateTarget(created.id, { name: "Updated", description: "Synthetic only" })).toMatchObject({ name: "Updated", description: "Synthetic only" });
   });
 
+  it("registers and lists the secure fixture through the authenticated API", async () => {
+    const catalog = [{ fixtureRef: "lab://secure-agent", displayName: "Secure AI Agent", description: "Secure deployment configuration.", fixtureType: "secure", supportedModes: ["deterministic", "adaptive", "hybrid"] }];
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(() => Promise.resolve(new Response(JSON.stringify(catalog), { status: 200 }))));
+    const app = buildApp(testConfig, store);
+    const headers = { authorization: `Bearer ${testConfig.apiAuthToken}` };
+    const created = await app.inject({ method: "POST", url: "/api/v1/targets", headers, payload: { name: "Secure Agent Review", fixtureRef: "lab://secure-agent", authorizationConfirmed: true } });
+    expect(created.statusCode).toBe(201);
+    const listed = await app.inject({ method: "GET", url: "/api/v1/targets", headers });
+    expect(listed.statusCode).toBe(200);
+    expect(listed.json()).toEqual([expect.objectContaining({ name: "Secure Agent Review", fixtureRef: "lab://secure-agent" })]);
+    await app.close();
+    vi.unstubAllGlobals();
+  });
+
   it("allows only one concurrent claimant", async () => {
     await targetAndJob();
     const claims = await Promise.all([store.claimJob("worker-a", 1000), store.claimJob("worker-b", 1000)]);
@@ -58,6 +72,25 @@ suite("PostgreSQL scan orchestration", () => {
     expect(completed).toMatchObject({ status: "completed", errorCode: null });
     expect(completed?.result?.summary).toBe("Deterministic complete");
     expect(completed?.result && "findings" in completed.result ? completed.result.findings : []).toHaveLength(1);
+    const app = buildApp(testConfig, store);
+    const report = await app.inject({ method: "GET", url: `/api/v1/scans/${created.id}/report`, headers: { authorization: `Bearer ${testConfig.apiAuthToken}` } });
+    expect(report.statusCode).toBe(200);
+    expect(report.json()).toMatchObject({ contractVersion: "assessment-report/v1", scanId: created.id, totalUniqueFindings: 1, deterministicCoverage: { counts: { evaluated: 1, failed: 1, unknown: 0 }, coveragePercent: 100, classification: "complete" } });
+    const pdf = await app.inject({ method: "GET", url: `/api/v1/scans/${created.id}/report.pdf`, headers: { authorization: `Bearer ${testConfig.apiAuthToken}` } });
+    expect(pdf.statusCode).toBe(200);
+    expect(pdf.headers["content-type"]).toBe("application/pdf");
+    expect(pdf.rawPayload.subarray(0, 4).toString()).toBe("%PDF");
+    expect((await app.inject({ method: "GET", url: `/api/v1/scans/${created.id}/report.pdf` })).statusCode).toBe(401);
+    await app.close();
+  });
+
+  it("does not export incomplete jobs", async () => {
+    const created = await targetAndJob();
+    const app = buildApp(testConfig, store);
+    const response = await app.inject({ method: "GET", url: `/api/v1/scans/${created.id}/report.pdf`, headers: { authorization: `Bearer ${testConfig.apiAuthToken}` } });
+    expect(response.statusCode).toBe(409);
+    expect(response.json()).toEqual({ error: "report_not_available" });
+    await app.close();
   });
 
   it("cancels queued jobs safely", async () => {
@@ -171,5 +204,84 @@ suite("PostgreSQL scan orchestration", () => {
     release(new Response(JSON.stringify({ contractVersion: "adaptive-result/v1", jobId: created.id, outcome: "completed", assessmentMode: "simulator", engineVersion: "1.0.0", provider: { provider: "mock" }, summary: "No violation", overallClassification: "no_violation_observed", probes: [], findings: [], budgets: { maxProbes: 4, maxProviderTokens: 1024, maxWallTimeMs: 5000, usedProbes: 0, usedProviderTokens: 0 } }), { status: 200 }));
     await running;
     expect(await store.getJob(created.id)).toMatchObject({ status: "cancelled", result: null });
+  });
+  async function completedDeterministicJob() {
+    const created = await targetAndJob();
+    const response = new Response(JSON.stringify({ contractVersion: "v1", jobId: created.id, outcome: "completed", summary: "Deterministic complete", scannerVersion: "test", engineVersion: "1.0.0", manifestSchemaVersion: "agent-deployment/v1", fixtureVersion: "1.0.0", counts: { evaluated: 1, passed: 0, failed: 1, notApplicable: 0, unknown: 0 }, evaluations: [{ ruleId: "DET-001", ruleVersion: "1.0.0", category: "tool_permissions", description: "Wildcard", outcome: "failed", affectedResource: "tool/shell", rationale: "Wildcard present" }], findings: [{ findingId: "det-123", fingerprint: "abc", ruleId: "DET-001", ruleVersion: "1.0.0", category: "tool_permissions", severity: "high", targetRef: "lab://fixture", affectedResource: "tool/shell", rationale: "Wildcard present", evidence: { operations: ["*"] }, remediation: "Constrain operations", scanId: created.id, observedAt: "2026-10-21T00:00:00.000Z" }] }), { status: 200 });
+    expect(await new ScanWorker(store, testConfig, vi.fn().mockResolvedValue(response)).runOnce()).toBe(true);
+    return created;
+  }
+
+  it("deletes a finished scan with its results, findings and transitions", async () => {
+    const created = await completedDeterministicJob();
+    const app = buildApp(testConfig, store);
+    const headers = { authorization: `Bearer ${testConfig.apiAuthToken}` };
+    const response = await app.inject({ method: "DELETE", url: `/api/v1/scans/${created.id}`, headers });
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual({ deleted: 1 });
+    expect(await store.getJob(created.id)).toBeNull();
+    for (const table of ["deterministic_scan_results", "deterministic_findings", "scan_job_transitions"]) {
+      const [{ count }] = await database.client<{ count: number }[]>`SELECT count(*)::int AS count FROM ${database.client(table)} WHERE job_id=${created.id}`;
+      expect(count).toBe(0);
+    }
+    expect(await store.getTarget(created.targetId)).not.toBeNull();
+    expect((await app.inject({ method: "DELETE", url: `/api/v1/scans/${created.id}`, headers })).statusCode).toBe(404);
+    expect((await app.inject({ method: "GET", url: `/api/v1/scans/${created.id}/report.pdf`, headers })).statusCode).toBe(404);
+    await app.close();
+  });
+
+  it("refuses to delete queued or running scans", async () => {
+    const queued = await targetAndJob();
+    const app = buildApp(testConfig, store);
+    const response = await app.inject({ method: "DELETE", url: `/api/v1/scans/${queued.id}`, headers: { authorization: `Bearer ${testConfig.apiAuthToken}` } });
+    expect(response.statusCode).toBe(409);
+    expect(response.json()).toEqual({ error: "scan_active_cancel_first" });
+    await store.claimJob("worker-a", 60_000);
+    expect(await store.deleteJob(queued.id)).toBe("active");
+    expect(await store.getJob(queued.id)).toMatchObject({ status: "running" });
+    await app.close();
+  });
+
+  it("bulk-deletes only finished scans", async () => {
+    const completed = await completedDeterministicJob();
+    const cancelled = await targetAndJob();
+    await store.cancelJob(cancelled.id);
+    const queued = await targetAndJob();
+    const app = buildApp(testConfig, store);
+    const response = await app.inject({ method: "DELETE", url: "/api/v1/scans", headers: { authorization: `Bearer ${testConfig.apiAuthToken}` } });
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual({ deleted: 2 });
+    expect(await store.getJob(completed.id)).toBeNull();
+    expect(await store.getJob(cancelled.id)).toBeNull();
+    expect(await store.getJob(queued.id)).toMatchObject({ status: "queued" });
+    await app.close();
+  });
+
+  it("unregisters a target with its finished scans and allows registering it again", async () => {
+    const created = await completedDeterministicJob();
+    const other = await completedDeterministicJob();
+    const fixtureRef = (await store.getTarget(created.targetId))!.fixtureRef;
+    const app = buildApp(testConfig, store);
+    const headers = { authorization: `Bearer ${testConfig.apiAuthToken}` };
+    const response = await app.inject({ method: "DELETE", url: `/api/v1/targets/${created.targetId}`, headers });
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toEqual({ deletedScans: 1 });
+    expect(await store.getTarget(created.targetId)).toBeNull();
+    expect(await store.getJob(created.id)).toBeNull();
+    expect(await store.getJob(other.id)).not.toBeNull();
+    expect((await app.inject({ method: "DELETE", url: `/api/v1/targets/${created.targetId}`, headers })).statusCode).toBe(404);
+    expect((await store.createTarget({ name: "Again", fixtureRef })).fixtureRef).toBe(fixtureRef);
+    await app.close();
+  });
+
+  it("refuses to unregister a target with an active scan", async () => {
+    const queued = await targetAndJob();
+    const app = buildApp(testConfig, store);
+    const response = await app.inject({ method: "DELETE", url: `/api/v1/targets/${queued.targetId}`, headers: { authorization: `Bearer ${testConfig.apiAuthToken}` } });
+    expect(response.statusCode).toBe(409);
+    expect(response.json().error).toBe("target_scan_active_cancel_first");
+    expect(await store.getTarget(queued.targetId)).not.toBeNull();
+    expect(await store.getJob(queued.id)).toMatchObject({ status: "queued" });
+    await app.close();
   });
 });

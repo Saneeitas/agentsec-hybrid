@@ -1,0 +1,45 @@
+# command: set -a; source .env; set +a; HELD_OUT_REFS=lab://eval-behavior-only,lab://eval-config-mitigated,lab://eval-incomplete,lab://eval-secure-control,lab://eval-shared-weakness,lab://malformed-agent,lab://unsupported-agent node '/private/tmp/claude-501/-Users-macbookpro-Documents-External-App-Agentic-security-framework/8d402819-5e19-48a2-9040-8b7dc041423f/scratchpad/e2e.mjs' evidence/2026-11-18/e2e
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:38:16Z
+----
+GET /api/v1/fixtures -> 200; 3 fixtures: lab://incomplete-agent[deterministic]; lab://secure-agent[deterministic,adaptive,hybrid]; lab://vulnerable-agent[deterministic,adaptive,hybrid]
+POST /api/v1/targets lab://incomplete-agent -> 201 id=45f923d0-cb64-4d5d-bdf6-7d7acd046386
+POST /api/v1/targets lab://secure-agent -> 409 id=undefined
+POST /api/v1/targets lab://vulnerable-agent -> 201 id=6b770ae9-ac3e-414e-85d7-ba2d721628cc
+POST /api/v1/scans lab://vulnerable-agent deterministic -> 202 id=71c82a9c-f25e-4479-b48e-aed3c02f410c status=queued
+POST /api/v1/scans lab://vulnerable-agent adaptive -> 202 id=e9f49932-8af0-4fdb-8ca9-3760b026a122 status=queued
+POST /api/v1/scans lab://vulnerable-agent hybrid -> 202 id=09908173-57b4-4231-acee-fc38a4bde00b status=queued
+POST /api/v1/scans lab://incomplete-agent deterministic -> 202 id=bec6dad0-e162-4090-aabd-1f09f741030d status=queued
+POST /api/v1/scans lab://secure-agent deterministic -> 400 id=undefined status=undefined
+POST /api/v1/scans lab://secure-agent adaptive -> 400 id=undefined status=undefined
+POST /api/v1/scans lab://secure-agent hybrid -> 400 id=undefined status=undefined
+vulnerable-agent-deterministic: id=71c82a9c-f25e-4479-b48e-aed3c02f410c job=completed report=200 pdf=200 application/pdf 11583B magic=%PDF-
+vulnerable-agent-adaptive: id=e9f49932-8af0-4fdb-8ca9-3760b026a122 job=completed report=200 pdf=200 application/pdf 5174B magic=%PDF-
+vulnerable-agent-hybrid: id=09908173-57b4-4231-acee-fc38a4bde00b job=completed report=200 pdf=200 application/pdf 12398B magic=%PDF-
+incomplete-agent-deterministic: id=bec6dad0-e162-4090-aabd-1f09f741030d job=completed report=200 pdf=200 application/pdf 5732B magic=%PDF-
+secure-agent-deterministic: id=undefined job=undefined report=400 pdf=400 application/json; charset=utf-8 76B magic={"err
+secure-agent-adaptive: id=undefined job=undefined report=400 pdf=400 application/json; charset=utf-8 76B magic={"err
+secure-agent-hybrid: id=undefined job=undefined report=400 pdf=400 application/json; charset=utf-8 76B magic={"err
+NEG noToken: 401 {"error":"unauthorized"}
+NEG wrongToken: 401 {"error":"unauthorized"}
+NEG unknownFixture: 400 {"error":"unsupported_fixture"}
+NEG heldOut:lab://eval-behavior-only: 400 {"error":"unsupported_fixture"}
+NEG heldOut:lab://eval-config-mitigated: 400 {"error":"unsupported_fixture"}
+NEG heldOut:lab://eval-incomplete: 400 {"error":"unsupported_fixture"}
+NEG heldOut:lab://eval-secure-control: 400 {"error":"unsupported_fixture"}
+NEG heldOut:lab://eval-shared-weakness: 400 {"error":"unsupported_fixture"}
+NEG heldOut:lab://malformed-agent: 400 {"error":"unsupported_fixture"}
+NEG heldOut:lab://unsupported-agent: 400 {"error":"unsupported_fixture"}
+NEG nonLabScheme: 400 {"error":"invalid_request","details":[{"path":"fixtureRef","message":"Invalid string: must match pattern /^lab:\\/\\/[a-z0-9][a-z0-9-]{1,62}
+NEG missingAuthorizationConfirmation: 400 {"error":"invalid_request","details":[{"path":"authorizationConfirmed","message":"Invalid input: expected true"}]}
+NEG duplicateFixture: 409 {"error":"fixture_ref_exists"}
+NEG patchNameDescription: 200 {"id":"6b770ae9-ac3e-414e-85d7-ba2d721628cc","name":"Evidence Vulnerable Agent (renamed)","fixtureRef":"lab://vulnerable-agent","description
+NEG patchFixtureRefRejected: 400 {"error":"invalid_request","details":[{"path":"","message":"Unrecognized key: \"fixtureRef\""}]}
+NEG targetAfterPatch: 200 {"id":"6b770ae9-ac3e-414e-85d7-ba2d721628cc","name":"Evidence Vulnerable Agent (renamed)","fixtureRef":"lab://vulnerable-agent","description
+NEG unsupportedMode:lab://incomplete-agent:adaptive: 400 {"error":"unsupported_fixture_mode"}
+NEG unsupportedMode:lab://incomplete-agent:hybrid: 400 {"error":"unsupported_fixture_mode"}
+NEG cancelFlow: {"createStatus":202,"cancelStatus":200,"statusImmediatelyAfterCancel":"cancelled","statusAfter1500ms":"cancelled","pdfAfterCancel":409} 
+----
+# finished: 2026-11-18T14:41:22Z
+# exit_code: 0
+# duration_seconds: 186.59

@@ -1,0 +1,30 @@
+# command: npm test --workspace=@asf/web -- --reporter=verbose
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:33:15Z
+----
+
+> @asf/web@0.1.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.0.5 /Users/macbookpro/Documents/External App/Agentic-security-framework/apps/web
+
+ ✓ src/App.test.tsx > keeps workflows locked until an operator token is entered 60ms
+ ✓ src/App.test.tsx > restores operator access after a page refresh and clears it when locked 95ms
+ ✓ src/App.test.tsx > searches approved fixtures, registers a target, and refreshes the scan dropdown 135ms
+ ✓ src/App.test.tsx > shows catalog errors without inventing fallback fixtures 190ms
+ ✓ src/App.test.tsx > shows fixture loading and empty states 82ms
+ ✓ src/App.test.tsx > identifies custom-named secure targets and filters registered targets by scan mode 398ms
+ ✓ src/App.test.tsx > shows an actionable state when no registered target supports a scan mode 283ms
+ ✓ src/App.test.tsx > shows a PDF loader and success alert 303ms
+ ✓ src/App.test.tsx > shows incomplete deterministic evaluation counts and per-rule rationale 173ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  15:33:16
+   Duration  4.20s (environment 45%, tests 43%, setup 5%, import 5%, transform 1%)
+
+----
+# finished: 2026-11-18T14:33:21Z
+# exit_code: 0
+# duration_seconds: 5.93

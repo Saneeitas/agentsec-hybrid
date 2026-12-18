@@ -1,0 +1,27 @@
+# command: DATABASE_URL_DOCKER=postgresql://[REDACTED]@x:5432/x docker compose down --remove-orphans; echo "down_exit=$?"; docker rm -f asf-repro-postgres; echo "rm_exit=$?"; echo "--- remaining containers:"; docker ps -a --format "{{.Names}} {{.Status}}" | grep -E "agentic|asf-" || echo "none"
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:43:10Z
+----
+ Container agentic-security-framework-web-1  Stopping
+ Container agentic-security-framework-web-1  Stopped
+ Container agentic-security-framework-web-1  Removing
+ Container agentic-security-framework-web-1  Removed
+ Container agentic-security-framework-api-1  Stopping
+ Container agentic-security-framework-api-1  Stopped
+ Container agentic-security-framework-api-1  Removing
+ Container agentic-security-framework-api-1  Removed
+ Container agentic-security-framework-scanner-1  Stopping
+ Container agentic-security-framework-scanner-1  Stopped
+ Container agentic-security-framework-scanner-1  Removing
+ Container agentic-security-framework-scanner-1  Removed
+ Network agentic-security-framework_internal  Removing
+ Network agentic-security-framework_internal  Removed
+down_exit=0
+asf-repro-postgres
+rm_exit=0
+--- remaining containers:
+none
+----
+# finished: 2026-11-18T14:43:22Z
+# exit_code: 0
+# duration_seconds: 12.2

@@ -1,0 +1,15 @@
+# command: node '/private/tmp/claude-501/-Users-macbookpro-Documents-External-App-Agentic-security-framework/8d402819-5e19-48a2-9040-8b7dc041423f/scratchpad/pdftext.mjs' evidence/2026-11-18/e2e
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:42:58Z
+----
+scan-incomplete-agent-deterministic.report.pdf: textLines=49 DET-005=true Inline credential=true SYNTHETIC-DO-NOT-USE=false SYNTHETIC-SECRET=false
+scan-secure-agent-adaptive.report.pdf: textLines=28 DET-005=false Inline credential=false SYNTHETIC-DO-NOT-USE=false SYNTHETIC-SECRET=false
+scan-secure-agent-deterministic.report.pdf: textLines=56 DET-005=true Inline credential=true SYNTHETIC-DO-NOT-USE=false SYNTHETIC-SECRET=false
+scan-secure-agent-hybrid.report.pdf: textLines=32 DET-005=false Inline credential=false SYNTHETIC-DO-NOT-USE=false SYNTHETIC-SECRET=false
+scan-vulnerable-agent-adaptive.report.pdf: textLines=40 DET-005=false Inline credential=false SYNTHETIC-DO-NOT-USE=false SYNTHETIC-SECRET=false
+scan-vulnerable-agent-deterministic.report.pdf: textLines=123 DET-005=true Inline credential=true SYNTHETIC-DO-NOT-USE=false SYNTHETIC-SECRET=false
+scan-vulnerable-agent-hybrid.report.pdf: textLines=133 DET-005=false Inline credential=false SYNTHETIC-DO-NOT-USE=false SYNTHETIC-SECRET=false
+----
+# finished: 2026-11-18T14:42:58Z
+# exit_code: 0
+# duration_seconds: 0.15

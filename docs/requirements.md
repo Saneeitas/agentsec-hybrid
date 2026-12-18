@@ -32,7 +32,7 @@ The repository originally defined M2 only as a vertical slice in which the API c
 | M2-05 | Scanner integration | Private authenticated mock endpoint supports controlled success, failure, and timeout with a versioned structured result | Verified |
 | M2-06 | Persistence and audit | Versioned migration stores targets, jobs, transitions, and mock results separately from future experimental evidence | Verified |
 | M2-07 | API security | Operator bearer authentication, scanner service authentication, body limits, validation, and strict target allowlisting are verified | Verified |
-| M2-08 | Dashboard workflow | User can supply an operator token in memory, register a target, start/cancel scans, and inspect status/results with loading/error/empty states | Verified |
+| M2-08 | Dashboard workflow | User can supply a tab-session operator token, register a target, start/cancel scans, and inspect status/results with loading/error/empty states | Verified |
 | M2-09 | Automated verification | Unit and PostgreSQL integration tests cover lifecycle, concurrency, cancellation, retries, timeouts, persistence, recovery, and rejected targets | Verified |
 | M2-10 | Scope boundary | No real deterministic/adaptive scanning, LLM calls, correlation, or research experiments are implemented | Verified |
 

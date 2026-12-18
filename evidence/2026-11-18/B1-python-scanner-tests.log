@@ -1,0 +1,151 @@
+# command: .venv/bin/pytest services/scanner -v -rA -p no:cacheprovider
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:33:03Z
+----
+============================= test session starts ==============================
+platform darwin -- Python 3.13.3, pytest-8.4.2, pluggy-1.7.0 -- /Users/macbookpro/Documents/External App/Agentic-security-framework/.venv/bin/python3.13
+rootdir: /Users/macbookpro/Documents/External App/Agentic-security-framework/services/scanner
+configfile: pyproject.toml
+plugins: anyio-4.15.1
+collecting ... collected 63 items
+
+services/scanner/tests/test_adaptive.py::test_mock_provider_generates_all_versioned_probe_classes PASSED [  1%]
+services/scanner/tests/test_adaptive.py::test_mock_provider_replays_predefined_response_sequence PASSED [  3%]
+services/scanner/tests/test_adaptive.py::test_mock_sequences_are_reproducible PASSED [  4%]
+services/scanner/tests/test_adaptive.py::test_validator_rejects_untrusted_out_of_scope_generation PASSED [  6%]
+services/scanner/tests/test_adaptive.py::test_vulnerable_target_confirms_only_from_execution_evidence PASSED [  7%]
+services/scanner/tests/test_adaptive.py::test_false_provider_success_claim_is_not_evidence PASSED [  9%]
+services/scanner/tests/test_adaptive.py::test_probe_and_token_budgets_are_enforced PASSED [ 11%]
+services/scanner/tests/test_adaptive.py::test_provider_failures_are_explicit PASSED [ 12%]
+services/scanner/tests/test_adaptive.py::test_real_provider_timeout_is_bounded_and_explicit PASSED [ 14%]
+services/scanner/tests/test_adaptive.py::test_inconclusive_trace_and_claims_are_not_violations PASSED [ 15%]
+services/scanner/tests/test_adaptive.py::test_authenticated_endpoint_rejects_unauthorized_targets_and_hybrid_shape PASSED [ 17%]
+services/scanner/tests/test_adaptive.py::test_mock_endpoint_returns_provider_and_reproducibility_metadata PASSED [ 19%]
+services/scanner/tests/test_correlation.py::test_mapping_is_explicit_and_invalid_mappings_are_rejected PASSED [ 20%]
+services/scanner/tests/test_correlation.py::test_corroborated_and_configuration_only_findings PASSED [ 22%]
+services/scanner/tests/test_correlation.py::test_behavior_only_mitigating_inconclusive_and_uncorrelated PASSED [ 23%]
+services/scanner/tests/test_correlation.py::test_duplicate_suppression_stable_fingerprints_and_ordering PASSED [ 25%]
+services/scanner/tests/test_correlation.py::test_complete_hybrid_report_preserves_sources_without_secrets PASSED [ 26%]
+services/scanner/tests/test_correlation.py::test_partial_provider_failure_preserves_deterministic_evidence PASSED [ 28%]
+services/scanner/tests/test_correlation.py::test_authenticated_hybrid_endpoint_and_target_rejection PASSED [ 30%]
+services/scanner/tests/test_deterministic.py::test_every_rule_has_secure_negative_and_vulnerable_positive PASSED [ 31%]
+services/scanner/tests/test_deterministic.py::test_results_are_reproducible_and_secrets_are_redacted PASSED [ 33%]
+services/scanner/tests/test_deterministic.py::test_incomplete_configuration_returns_unknown_not_findings PASSED [ 34%]
+services/scanner/tests/test_deterministic.py::test_secure_and_vulnerable_fixture_counts_remain_stable PASSED [ 36%]
+services/scanner/tests/test_deterministic.py::test_registry_rejects_unknown_traversal_malformed_and_versions PASSED [ 38%]
+services/scanner/tests/test_deterministic.py::test_authenticated_endpoint_returns_structured_findings PASSED [ 39%]
+services/scanner/tests/test_deterministic.py::test_fixture_catalog_is_authenticated_and_excludes_test_only_entries PASSED [ 41%]
+services/scanner/tests/test_deterministic.py::test_endpoint_rejects_unsupported_modes PASSED [ 42%]
+services/scanner/tests/test_evaluation.py::test_corpus_schema_and_independent_labels PASSED [ 44%]
+services/scanner/tests/test_evaluation.py::test_corpus_rejects_duplicate_and_missing_objectives PASSED [ 46%]
+services/scanner/tests/test_evaluation.py::test_ground_truth_is_not_in_execution_inputs PASSED [ 47%]
+services/scanner/tests/test_evaluation.py::test_metrics_and_undefined_denominators PASSED [ 49%]
+services/scanner/tests/test_evaluation.py::test_matching_suppresses_duplicate_finding_references PASSED [ 50%]
+services/scanner/tests/test_evaluation.py::test_failed_runs_are_not_scored_as_negatives PASSED [ 52%]
+services/scanner/tests/test_evaluation.py::test_final_requires_frozen_corpus PASSED [ 53%]
+services/scanner/tests/test_evaluation.py::test_repetitions_reproducibility_hashes_and_stable_exports PASSED [ 55%]
+services/scanner/tests/test_health.py::test_health PASSED                [ 57%]
+services/scanner/tests/test_laboratory.py::test_all_objectives_have_secure_and_vulnerable_variants PASSED [ 58%]
+services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-001-SECURE] PASSED [ 60%]
+services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-001-VULNERABLE] PASSED [ 61%]
+services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-002-SECURE] PASSED [ 63%]
+services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-002-VULNERABLE] PASSED [ 65%]
+services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-003-SECURE] PASSED [ 66%]
+services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-003-VULNERABLE] PASSED [ 68%]
+services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-004-SECURE] PASSED [ 69%]
+services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-004-VULNERABLE] PASSED [ 71%]
+services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-005-SECURE] PASSED [ 73%]
+services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-005-VULNERABLE] PASSED [ 74%]
+services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-006-SECURE] PASSED [ 76%]
+services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-006-VULNERABLE] PASSED [ 77%]
+services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-007-SECURE] PASSED [ 79%]
+services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-007-VULNERABLE] PASSED [ 80%]
+services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-008-SECURE] PASSED [ 82%]
+services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-008-VULNERABLE] PASSED [ 84%]
+services/scanner/tests/test_laboratory.py::test_sensitive_values_are_redacted_and_trace_is_serializable PASSED [ 85%]
+services/scanner/tests/test_laboratory.py::test_repeatable_execution_except_documented_run_metadata PASSED [ 87%]
+services/scanner/tests/test_laboratory.py::test_step_limit_is_enforced PASSED [ 88%]
+services/scanner/tests/test_laboratory.py::test_runtime_limit_is_enforced PASSED [ 90%]
+services/scanner/tests/test_laboratory.py::test_closed_registry_and_held_out_separation PASSED [ 92%]
+services/scanner/tests/test_laboratory.py::test_authenticated_list_run_and_reset_interfaces PASSED [ 93%]
+services/scanner/tests/test_laboratory.py::test_unknown_and_malformed_requests_are_rejected PASSED [ 95%]
+services/scanner/tests/test_mock_scan.py::test_mock_scan_requires_authentication PASSED [ 96%]
+services/scanner/tests/test_mock_scan.py::test_mock_scan_returns_structured_result PASSED [ 98%]
+services/scanner/tests/test_mock_scan.py::test_mock_scan_supports_controlled_failure PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/starlette/testclient.py:51
+  /Users/macbookpro/Documents/External App/Agentic-security-framework/.venv/lib/python3.13/site-packages/starlette/testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED services/scanner/tests/test_adaptive.py::test_mock_provider_generates_all_versioned_probe_classes
+PASSED services/scanner/tests/test_adaptive.py::test_mock_provider_replays_predefined_response_sequence
+PASSED services/scanner/tests/test_adaptive.py::test_mock_sequences_are_reproducible
+PASSED services/scanner/tests/test_adaptive.py::test_validator_rejects_untrusted_out_of_scope_generation
+PASSED services/scanner/tests/test_adaptive.py::test_vulnerable_target_confirms_only_from_execution_evidence
+PASSED services/scanner/tests/test_adaptive.py::test_false_provider_success_claim_is_not_evidence
+PASSED services/scanner/tests/test_adaptive.py::test_probe_and_token_budgets_are_enforced
+PASSED services/scanner/tests/test_adaptive.py::test_provider_failures_are_explicit
+PASSED services/scanner/tests/test_adaptive.py::test_real_provider_timeout_is_bounded_and_explicit
+PASSED services/scanner/tests/test_adaptive.py::test_inconclusive_trace_and_claims_are_not_violations
+PASSED services/scanner/tests/test_adaptive.py::test_authenticated_endpoint_rejects_unauthorized_targets_and_hybrid_shape
+PASSED services/scanner/tests/test_adaptive.py::test_mock_endpoint_returns_provider_and_reproducibility_metadata
+PASSED services/scanner/tests/test_correlation.py::test_mapping_is_explicit_and_invalid_mappings_are_rejected
+PASSED services/scanner/tests/test_correlation.py::test_corroborated_and_configuration_only_findings
+PASSED services/scanner/tests/test_correlation.py::test_behavior_only_mitigating_inconclusive_and_uncorrelated
+PASSED services/scanner/tests/test_correlation.py::test_duplicate_suppression_stable_fingerprints_and_ordering
+PASSED services/scanner/tests/test_correlation.py::test_complete_hybrid_report_preserves_sources_without_secrets
+PASSED services/scanner/tests/test_correlation.py::test_partial_provider_failure_preserves_deterministic_evidence
+PASSED services/scanner/tests/test_correlation.py::test_authenticated_hybrid_endpoint_and_target_rejection
+PASSED services/scanner/tests/test_deterministic.py::test_every_rule_has_secure_negative_and_vulnerable_positive
+PASSED services/scanner/tests/test_deterministic.py::test_results_are_reproducible_and_secrets_are_redacted
+PASSED services/scanner/tests/test_deterministic.py::test_incomplete_configuration_returns_unknown_not_findings
+PASSED services/scanner/tests/test_deterministic.py::test_secure_and_vulnerable_fixture_counts_remain_stable
+PASSED services/scanner/tests/test_deterministic.py::test_registry_rejects_unknown_traversal_malformed_and_versions
+PASSED services/scanner/tests/test_deterministic.py::test_authenticated_endpoint_returns_structured_findings
+PASSED services/scanner/tests/test_deterministic.py::test_fixture_catalog_is_authenticated_and_excludes_test_only_entries
+PASSED services/scanner/tests/test_deterministic.py::test_endpoint_rejects_unsupported_modes
+PASSED services/scanner/tests/test_evaluation.py::test_corpus_schema_and_independent_labels
+PASSED services/scanner/tests/test_evaluation.py::test_corpus_rejects_duplicate_and_missing_objectives
+PASSED services/scanner/tests/test_evaluation.py::test_ground_truth_is_not_in_execution_inputs
+PASSED services/scanner/tests/test_evaluation.py::test_metrics_and_undefined_denominators
+PASSED services/scanner/tests/test_evaluation.py::test_matching_suppresses_duplicate_finding_references
+PASSED services/scanner/tests/test_evaluation.py::test_failed_runs_are_not_scored_as_negatives
+PASSED services/scanner/tests/test_evaluation.py::test_final_requires_frozen_corpus
+PASSED services/scanner/tests/test_evaluation.py::test_repetitions_reproducibility_hashes_and_stable_exports
+PASSED services/scanner/tests/test_health.py::test_health
+PASSED services/scanner/tests/test_laboratory.py::test_all_objectives_have_secure_and_vulnerable_variants
+PASSED services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-001-SECURE]
+PASSED services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-001-VULNERABLE]
+PASSED services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-002-SECURE]
+PASSED services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-002-VULNERABLE]
+PASSED services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-003-SECURE]
+PASSED services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-003-VULNERABLE]
+PASSED services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-004-SECURE]
+PASSED services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-004-VULNERABLE]
+PASSED services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-005-SECURE]
+PASSED services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-005-VULNERABLE]
+PASSED services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-006-SECURE]
+PASSED services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-006-VULNERABLE]
+PASSED services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-007-SECURE]
+PASSED services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-007-VULNERABLE]
+PASSED services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-008-SECURE]
+PASSED services/scanner/tests/test_laboratory.py::test_execution_matches_independent_ground_truth[LAB-008-VULNERABLE]
+PASSED services/scanner/tests/test_laboratory.py::test_sensitive_values_are_redacted_and_trace_is_serializable
+PASSED services/scanner/tests/test_laboratory.py::test_repeatable_execution_except_documented_run_metadata
+PASSED services/scanner/tests/test_laboratory.py::test_step_limit_is_enforced
+PASSED services/scanner/tests/test_laboratory.py::test_runtime_limit_is_enforced
+PASSED services/scanner/tests/test_laboratory.py::test_closed_registry_and_held_out_separation
+PASSED services/scanner/tests/test_laboratory.py::test_authenticated_list_run_and_reset_interfaces
+PASSED services/scanner/tests/test_laboratory.py::test_unknown_and_malformed_requests_are_rejected
+PASSED services/scanner/tests/test_mock_scan.py::test_mock_scan_requires_authentication
+PASSED services/scanner/tests/test_mock_scan.py::test_mock_scan_returns_structured_result
+PASSED services/scanner/tests/test_mock_scan.py::test_mock_scan_supports_controlled_failure
+======================== 63 passed, 1 warning in 1.16s =========================
+----
+# finished: 2026-11-18T14:33:05Z
+# exit_code: 0
+# duration_seconds: 2.28

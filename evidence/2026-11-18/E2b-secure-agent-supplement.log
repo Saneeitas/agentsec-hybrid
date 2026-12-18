@@ -1,0 +1,15 @@
+# command: set -a; source .env; set +a; node '/private/tmp/claude-501/-Users-macbookpro-Documents-External-App-Agentic-security-framework/8d402819-5e19-48a2-9040-8b7dc041423f/scratchpad/e2e-secure.mjs' evidence/2026-11-18/e2e
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:41:39Z
+----
+existing lab://secure-agent targets: 1 (id=e41ffbe5-b42f-4c61-ac57-f025dbe1745c, name="Adaptive cancel", createdAt=2026-11-18T14:35:32.982Z)
+POST /api/v1/scans lab://secure-agent deterministic -> 202 id=49609ec5-541f-42bf-b189-9fe656c9ecfd
+secure-agent-deterministic: id=49609ec5-541f-42bf-b189-9fe656c9ecfd job=completed report=200 pdf=200 application/pdf 6134B magic=%PDF-
+POST /api/v1/scans lab://secure-agent adaptive -> 202 id=61f8a516-8c1d-43ee-833c-c08cd929834d
+secure-agent-adaptive: id=61f8a516-8c1d-43ee-833c-c08cd929834d job=completed report=200 pdf=200 application/pdf 3610B magic=%PDF-
+POST /api/v1/scans lab://secure-agent hybrid -> 202 id=e6569162-1621-46d0-93c2-91c7955055db
+secure-agent-hybrid: id=e6569162-1621-46d0-93c2-91c7955055db job=completed report=200 pdf=200 application/pdf 3976B magic=%PDF-
+----
+# finished: 2026-11-18T14:41:42Z
+# exit_code: 0
+# duration_seconds: 2.94

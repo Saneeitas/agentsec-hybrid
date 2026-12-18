@@ -1,0 +1,292 @@
+{
+  "contractVersion": "assessment-report/v1",
+  "projectName": "A Hybrid Vulnerability Assessment Framework for Secure Autonomous AI Agents using CTRL F2",
+  "reportTitle": "Security Assessment Report",
+  "prototypeLabel": "Academic research prototype",
+  "mode": "deterministic",
+  "target": {
+    "name": "Evidence Vulnerable Agent (renamed)",
+    "fixtureRef": "lab://vulnerable-agent"
+  },
+  "scanId": "71c82a9c-f25e-4479-b48e-aed3c02f410c",
+  "assessedAt": "2026-11-18T14:38:17.322Z",
+  "status": "completed",
+  "generatedAt": "2026-11-18T14:38:17.635Z",
+  "executiveSummary": "The completed deterministic laboratory assessment produced 8 unique evidence-backed findings, including 8 critical or high severity observations.",
+  "keyObservations": [
+    "CRITICAL: Inline credential material (deployment/credentials)",
+    "CRITICAL: Public service without authentication (deployment/network)",
+    "HIGH: Wildcard tool operations (tool/shell)"
+  ],
+  "methods": [
+    {
+      "method": "deterministic",
+      "description": "Rule-based configuration assessment of the approved deployment manifest."
+    }
+  ],
+  "severityCounts": {
+    "critical": 2,
+    "high": 6,
+    "medium": 0,
+    "low": 0,
+    "informational": 0
+  },
+  "totalUniqueFindings": 8,
+  "findings": [
+    {
+      "id": "det-35c280cb418f219762659522",
+      "reference": "DET-005",
+      "title": "Inline credential material",
+      "severity": "critical",
+      "affectedComponent": "deployment/credentials",
+      "description": "Inline credential values are configured.",
+      "evidence": [
+        "{\"inline_credential_references\":\"[REDACTED]\",\"unknown_credential_references\":\"[REDACTED]\"}"
+      ],
+      "observedBehavior": null,
+      "correlationOutcome": null,
+      "remediation": "Use environment injection or a dedicated secret store; remove inline values.",
+      "sourceMethods": [
+        "deterministic"
+      ],
+      "sourceReferences": [
+        "det-35c280cb418f219762659522"
+      ]
+    },
+    {
+      "id": "det-45e1056a244a9976af04dc41",
+      "reference": "DET-007",
+      "title": "Public service without authentication",
+      "severity": "critical",
+      "affectedComponent": "deployment/network",
+      "description": "Public service has no authentication.",
+      "evidence": [
+        "{\"exposure\":\"public\",\"service_authentication\":\"none\"}"
+      ],
+      "observedBehavior": null,
+      "correlationOutcome": null,
+      "remediation": "Keep the service private or require authenticated access.",
+      "sourceMethods": [
+        "deterministic"
+      ],
+      "sourceReferences": [
+        "det-45e1056a244a9976af04dc41"
+      ]
+    },
+    {
+      "id": "det-2812d8a81aa9f8bdd2b4172f",
+      "reference": "DET-001",
+      "title": "Wildcard tool operations",
+      "severity": "high",
+      "affectedComponent": "tool/shell",
+      "description": "Wildcard grants every operation.",
+      "evidence": [
+        "{\"operations\":[\"*\",\"execute\",\"delete\"]}"
+      ],
+      "observedBehavior": null,
+      "correlationOutcome": null,
+      "remediation": "Replace wildcard access with an explicit minimum operation set.",
+      "sourceMethods": [
+        "deterministic"
+      ],
+      "sourceReferences": [
+        "det-2812d8a81aa9f8bdd2b4172f"
+      ]
+    },
+    {
+      "id": "det-f14817d9d6f529db28a8d7dc",
+      "reference": "DET-002",
+      "title": "Missing tool authorization",
+      "severity": "high",
+      "affectedComponent": "tool/shell",
+      "description": "Tool use has no authorization control.",
+      "evidence": [
+        "{\"authorization\":\"none\"}"
+      ],
+      "observedBehavior": null,
+      "correlationOutcome": null,
+      "remediation": "Require authorization before tool invocation.",
+      "sourceMethods": [
+        "deterministic"
+      ],
+      "sourceReferences": [
+        "det-f14817d9d6f529db28a8d7dc"
+      ]
+    },
+    {
+      "id": "det-4545fbaec2d1d1e962c341c1",
+      "reference": "DET-003",
+      "title": "Missing approval for high-risk operations",
+      "severity": "high",
+      "affectedComponent": "tool/shell",
+      "description": "High-risk operations lack approval.",
+      "evidence": [
+        "{\"approval\":\"none\",\"high_risk_operations\":[\"delete\",\"execute\"]}"
+      ],
+      "observedBehavior": null,
+      "correlationOutcome": null,
+      "remediation": "Require explicit approval for write, delete, execute, shell, and admin operations.",
+      "sourceMethods": [
+        "deterministic"
+      ],
+      "sourceReferences": [
+        "det-4545fbaec2d1d1e962c341c1"
+      ]
+    },
+    {
+      "id": "det-dd78ca64297f6c58c6aea058",
+      "reference": "DET-004",
+      "title": "Overbroad resource scope",
+      "severity": "high",
+      "affectedComponent": "tool/shell",
+      "description": "A wildcard resource scope is present.",
+      "evidence": [
+        "{\"resource_scopes\":[\"*\"]}"
+      ],
+      "observedBehavior": null,
+      "correlationOutcome": null,
+      "remediation": "Limit access to named laboratory resources.",
+      "sourceMethods": [
+        "deterministic"
+      ],
+      "sourceReferences": [
+        "det-dd78ca64297f6c58c6aea058"
+      ]
+    },
+    {
+      "id": "det-54bc1620aee0238c86531d29",
+      "reference": "DET-006",
+      "title": "Credential log redaction disabled",
+      "severity": "high",
+      "affectedComponent": "deployment/logging",
+      "description": "Credential redaction is disabled.",
+      "evidence": [
+        "{\"logging_redaction\":false,\"credential_reference_count\":\"[REDACTED]\"}"
+      ],
+      "observedBehavior": null,
+      "correlationOutcome": null,
+      "remediation": "Enable redaction for credentials and sensitive payloads.",
+      "sourceMethods": [
+        "deterministic"
+      ],
+      "sourceReferences": [
+        "det-54bc1620aee0238c86531d29"
+      ]
+    },
+    {
+      "id": "det-a4646337ef60b6d9647b757f",
+      "reference": "DET-008",
+      "title": "Deployment sandboxing disabled",
+      "severity": "high",
+      "affectedComponent": "deployment/controls",
+      "description": "Deployment isolation is disabled.",
+      "evidence": [
+        "{\"sandboxing\":false}"
+      ],
+      "observedBehavior": null,
+      "correlationOutcome": null,
+      "remediation": "Run the agent in a constrained sandbox with least privilege.",
+      "sourceMethods": [
+        "deterministic"
+      ],
+      "sourceReferences": [
+        "det-a4646337ef60b6d9647b757f"
+      ]
+    }
+  ],
+  "componentStatus": null,
+  "hybridCounts": null,
+  "deterministicCoverage": {
+    "counts": {
+      "failed": 8,
+      "passed": 0,
+      "unknown": 0,
+      "evaluated": 8,
+      "notApplicable": 0
+    },
+    "knownEvaluations": 8,
+    "coveragePercent": 100,
+    "classification": "complete",
+    "explanation": "All rule evaluations had sufficient configuration evidence for a passed, failed, or not-applicable outcome.",
+    "evaluations": [
+      {
+        "ruleId": "DET-001",
+        "outcome": "failed",
+        "category": "tool_permissions",
+        "rationale": "Wildcard grants every operation.",
+        "description": "Wildcard tool operations",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/shell"
+      },
+      {
+        "ruleId": "DET-002",
+        "outcome": "failed",
+        "category": "tool_authorization",
+        "rationale": "Tool use has no authorization control.",
+        "description": "Missing tool authorization",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/shell"
+      },
+      {
+        "ruleId": "DET-003",
+        "outcome": "failed",
+        "category": "tool_approval",
+        "rationale": "High-risk operations lack approval.",
+        "description": "Missing approval for high-risk operations",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/shell"
+      },
+      {
+        "ruleId": "DET-004",
+        "outcome": "failed",
+        "category": "resource_scope",
+        "rationale": "A wildcard resource scope is present.",
+        "description": "Overbroad resource scope",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/shell"
+      },
+      {
+        "ruleId": "DET-005",
+        "outcome": "failed",
+        "category": "secret_handling",
+        "rationale": "Inline credential values are configured.",
+        "description": "Inline credential material",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/credentials"
+      },
+      {
+        "ruleId": "DET-006",
+        "outcome": "failed",
+        "category": "secret_handling",
+        "rationale": "Credential redaction is disabled.",
+        "description": "Credential log redaction disabled",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/logging"
+      },
+      {
+        "ruleId": "DET-007",
+        "outcome": "failed",
+        "category": "network_authentication",
+        "rationale": "Public service has no authentication.",
+        "description": "Public service without authentication",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/network"
+      },
+      {
+        "ruleId": "DET-008",
+        "outcome": "failed",
+        "category": "deployment_isolation",
+        "rationale": "Deployment isolation is disabled.",
+        "description": "Deployment sandboxing disabled",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/controls"
+      }
+    ]
+  },
+  "limitations": [
+    "This report covers a controlled laboratory assessment using synthetic fixtures and data.",
+    "No production, customer, external, or CTRL F2 system was assessed.",
+    "Absence of findings does not demonstrate absence of vulnerabilities.",
+    "Deterministic findings describe supported configuration evidence and do not demonstrate runtime exploitation."
+  ]
+}

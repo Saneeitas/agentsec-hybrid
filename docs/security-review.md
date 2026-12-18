@@ -32,7 +32,7 @@ Review date: 2026-10-22. This is an internal implementation review, not a penetr
 | No backup/restore exercise | High | Disposable PostgreSQL only | Configure Supabase backups/PITR as appropriate and perform restore drill |
 | Docker network may allow outbound traffic | Medium | Mock tools implement no network operations | Enforce egress policy for scanner; explicitly allow only real-provider endpoint if approved |
 | Optional provider URL is operator configured | Medium | Probe data cannot set it; adapter disabled by default | Validate approved endpoint, TLS and data-processing terms; apply egress allowlist |
-| Browser token is vulnerable to page compromise | Medium | Kept in memory, not storage | Deploy strict CSP, dependency controls and proper session authentication |
+| Browser token is vulnerable to page compromise | Medium | Stored only in tab-scoped `sessionStorage`; cleared by Lock/401 | Deploy strict CSP, dependency controls and proper server-managed session authentication |
 | No CSRF mechanism | Low in bearer-header local model | Token is not cookie-based | Reassess with future authentication design |
 | No external security testing | Unknown | Internal tests only | Perform authorized threat-led review before external exposure |
 | Python vulnerability scan/SBOM absent | Medium | Versions pinned; Ruff/tests pass | Add approved dependency scanning and SBOM/signature process |

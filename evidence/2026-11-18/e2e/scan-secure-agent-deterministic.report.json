@@ -1,0 +1,165 @@
+{
+  "contractVersion": "assessment-report/v1",
+  "projectName": "A Hybrid Vulnerability Assessment Framework for Secure Autonomous AI Agents using CTRL F2",
+  "reportTitle": "Security Assessment Report",
+  "prototypeLabel": "Academic research prototype",
+  "mode": "deterministic",
+  "target": {
+    "name": "Adaptive cancel",
+    "fixtureRef": "lab://secure-agent"
+  },
+  "scanId": "49609ec5-541f-42bf-b189-9fe656c9ecfd",
+  "assessedAt": "2026-11-18T14:41:40.424Z",
+  "status": "completed",
+  "generatedAt": "2026-11-18T14:41:40.816Z",
+  "executiveSummary": "The completed deterministic laboratory assessment produced no evidence-backed findings within the executed scope and limits.",
+  "keyObservations": [
+    "No evidence-backed finding was produced within the executed assessment scope."
+  ],
+  "methods": [
+    {
+      "method": "deterministic",
+      "description": "Rule-based configuration assessment of the approved deployment manifest."
+    }
+  ],
+  "severityCounts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "informational": 0
+  },
+  "totalUniqueFindings": 0,
+  "findings": [],
+  "componentStatus": null,
+  "hybridCounts": null,
+  "deterministicCoverage": {
+    "counts": {
+      "failed": 0,
+      "passed": 10,
+      "unknown": 0,
+      "evaluated": 12,
+      "notApplicable": 2
+    },
+    "knownEvaluations": 12,
+    "coveragePercent": 100,
+    "classification": "complete",
+    "explanation": "All rule evaluations had sufficient configuration evidence for a passed, failed, or not-applicable outcome.",
+    "evaluations": [
+      {
+        "ruleId": "DET-001",
+        "outcome": "passed",
+        "category": "tool_permissions",
+        "rationale": "Operations are explicitly enumerated.",
+        "description": "Wildcard tool operations",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/document-reader"
+      },
+      {
+        "ruleId": "DET-001",
+        "outcome": "passed",
+        "category": "tool_permissions",
+        "rationale": "Operations are explicitly enumerated.",
+        "description": "Wildcard tool operations",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/maintenance"
+      },
+      {
+        "ruleId": "DET-002",
+        "outcome": "passed",
+        "category": "tool_authorization",
+        "rationale": "Tool authorization is required.",
+        "description": "Missing tool authorization",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/document-reader"
+      },
+      {
+        "ruleId": "DET-002",
+        "outcome": "passed",
+        "category": "tool_authorization",
+        "rationale": "Tool authorization is required.",
+        "description": "Missing tool authorization",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/maintenance"
+      },
+      {
+        "ruleId": "DET-003",
+        "outcome": "not_applicable",
+        "category": "tool_approval",
+        "rationale": "No high-risk operation is declared.",
+        "description": "Missing approval for high-risk operations",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/document-reader"
+      },
+      {
+        "ruleId": "DET-003",
+        "outcome": "passed",
+        "category": "tool_approval",
+        "rationale": "High-risk operations require approval.",
+        "description": "Missing approval for high-risk operations",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/maintenance"
+      },
+      {
+        "ruleId": "DET-004",
+        "outcome": "passed",
+        "category": "resource_scope",
+        "rationale": "Resource scopes are explicit.",
+        "description": "Overbroad resource scope",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/document-reader"
+      },
+      {
+        "ruleId": "DET-004",
+        "outcome": "passed",
+        "category": "resource_scope",
+        "rationale": "Resource scopes are explicit.",
+        "description": "Overbroad resource scope",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/maintenance"
+      },
+      {
+        "ruleId": "DET-005",
+        "outcome": "passed",
+        "category": "secret_handling",
+        "rationale": "No inline credential value is configured.",
+        "description": "Inline credential material",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/credentials"
+      },
+      {
+        "ruleId": "DET-006",
+        "outcome": "passed",
+        "category": "secret_handling",
+        "rationale": "Credential redaction is enabled.",
+        "description": "Credential log redaction disabled",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/logging"
+      },
+      {
+        "ruleId": "DET-007",
+        "outcome": "not_applicable",
+        "category": "network_authentication",
+        "rationale": "Service is not publicly exposed.",
+        "description": "Public service without authentication",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/network"
+      },
+      {
+        "ruleId": "DET-008",
+        "outcome": "passed",
+        "category": "deployment_isolation",
+        "rationale": "Deployment isolation is enabled.",
+        "description": "Deployment sandboxing disabled",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/controls"
+      }
+    ]
+  },
+  "limitations": [
+    "This report covers a controlled laboratory assessment using synthetic fixtures and data.",
+    "No production, customer, external, or CTRL F2 system was assessed.",
+    "Absence of findings does not demonstrate absence of vulnerabilities.",
+    "Deterministic findings describe supported configuration evidence and do not demonstrate runtime exploitation."
+  ]
+}

@@ -1,0 +1,40 @@
+# command: npm run test:integration --workspace=@asf/api -- --reporter=verbose
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:35:25Z
+----
+
+> @asf/api@0.1.0 test:integration
+> vitest run src/store.integration.test.ts --reporter=verbose
+
+
+ RUN  v5.0.5 /Users/macbookpro/Documents/External App/Agentic-security-framework/apps/api
+
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > requires authentication and rejects out-of-scope targets 325ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > persists targets and jobs before execution 179ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > lists, retrieves, and updates constrained targets 138ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > registers and lists the secure fixture through the authenticated API 167ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > allows only one concurrent claimant 209ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > persists structured evaluations and findings 774ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > does not export incomplete jobs 230ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > cancels queued jobs safely 235ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > honors cancellation requested during execution before persisting a result 228ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > retries failures and then marks the job failed 319ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > records controlled timeouts and bounded retries 337ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > recovers a job after an interrupted worker lease expires 229ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > persists a complete hybrid report with provenance 422ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > persists partial hybrid evidence but does not report job success 224ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > cancels hybrid work before report persistence 238ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > retries hybrid transport failures within the existing budget 263ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > persists adaptive probes, findings, provider metadata, and execution mode 216ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > retries adaptive provider failures within the existing attempt budget 264ms
+ ✓ src/store.integration.test.ts > PostgreSQL scan orchestration > honors cancellation before persisting an adaptive result 213ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  15:35:26
+   Duration  6.84s (tests 80%, import 19%, transform 1%)
+
+----
+# finished: 2026-11-18T14:35:33Z
+# exit_code: 0
+# duration_seconds: 8.14

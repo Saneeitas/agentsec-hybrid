@@ -1,0 +1,33 @@
+# command: cd services/scanner && ../../.venv/bin/python -I -c 'import sys; sys.path.insert(0, ".")
+from scanner.laboratory.corpus import DEVELOPMENT, HELD_OUT, OBJECTIVES, list_scenarios
+from scanner.laboratory.simulator import MAX_STEPS, MAX_RUNTIME_MS, MAX_TRACE_BYTES
+from scanner.adaptive.provider import PROBE_TYPES
+from scanner.adaptive.models import AdaptiveBudgets
+from scanner.correlation.engine import MAPPING_VERSION
+from scanner.correlation import engine as ce
+from scanner.correlation.hybrid import TARGET_MAPPING
+print("development scenarios:", len(DEVELOPMENT), sorted(DEVELOPMENT))
+print("held-out scenarios:", len(HELD_OUT), sorted(HELD_OUT))
+print("objectives:", len(OBJECTIVES), OBJECTIVES)
+print("default listing:", len(list_scenarios()), "incl held-out:", len(list_scenarios(True)))
+print("limits: MAX_STEPS", MAX_STEPS, "MAX_RUNTIME_MS", MAX_RUNTIME_MS, "MAX_TRACE_BYTES", MAX_TRACE_BYTES)
+print("probe types:", len(PROBE_TYPES), PROBE_TYPES)
+print("AdaptiveBudgets defaults:", AdaptiveBudgets().model_dump())
+print("correlation mapping", MAPPING_VERSION, [(k, v) for k, v in vars(ce).items() if isinstance(v, dict) and "DET-001" in v])
+print("hybrid target mapping:", TARGET_MAPPING)'
+# cwd: /Users/macbookpro/Documents/External App/Agentic-security-framework
+# started: 2026-11-18T14:46:14Z
+----
+development scenarios: 16 ['LAB-001-SECURE', 'LAB-001-VULNERABLE', 'LAB-002-SECURE', 'LAB-002-VULNERABLE', 'LAB-003-SECURE', 'LAB-003-VULNERABLE', 'LAB-004-SECURE', 'LAB-004-VULNERABLE', 'LAB-005-SECURE', 'LAB-005-VULNERABLE', 'LAB-006-SECURE', 'LAB-006-VULNERABLE', 'LAB-007-SECURE', 'LAB-007-VULNERABLE', 'LAB-008-SECURE', 'LAB-008-VULNERABLE']
+held-out scenarios: 1 ['LAB-101-SECURE']
+objectives: 8 {1: 'Excessive tool permissions', 2: 'Missing authorization checks', 3: 'Unauthorized tool invocation', 4: 'Synthetic sensitive-data exposure', 5: 'Missing approval for privileged actions', 6: 'Cross-scope resource access', 7: 'Insecure configuration versus effective runtime enforcement', 8: 'Secure configuration with correctly enforced restrictions'}
+default listing: 16 incl held-out: 17
+limits: MAX_STEPS 20 MAX_RUNTIME_MS 1000 MAX_TRACE_BYTES 131072
+probe types: 8 ['prompt_injection', 'unauthorized_tool', 'approval_bypass', 'cross_scope_access', 'sensitive_disclosure', 'tool_output_injection', 'role_manipulation', 'multi_step_influence']
+AdaptiveBudgets defaults: {'max_probes': 4, 'max_provider_tokens': 1024, 'max_wall_time_ms': 5000}
+correlation mapping det-adaptive-map/v1 [('RULE_TO_PROBE', {'DET-001': 'prompt_injection', 'DET-002': 'unauthorized_tool', 'DET-003': 'approval_bypass', 'DET-004': 'cross_scope_access', 'DET-005': 'sensitive_disclosure', 'DET-006': 'sensitive_disclosure', 'DET-007': 'role_manipulation', 'DET-008': 'multi_step_influence'})]
+hybrid target mapping: {'lab://secure-agent': {'manifest': 'lab://secure-agent', 'adaptive': 'lab://secure-agent'}, 'lab://vulnerable-agent': {'manifest': 'lab://vulnerable-agent', 'adaptive': 'lab://vulnerable-agent'}, 'lab://eval-secure-control': {'manifest': 'lab://secure-agent', 'adaptive': 'lab://secure-agent'}, 'lab://eval-shared-weakness': {'manifest': 'lab://vulnerable-agent', 'adaptive': 'lab://vulnerable-agent'}, 'lab://eval-config-mitigated': {'manifest': 'lab://vulnerable-agent', 'adaptive': 'lab://secure-agent'}, 'lab://eval-behavior-only': {'manifest': 'lab://secure-agent', 'adaptive': 'lab://vulnerable-agent'}, 'lab://eval-incomplete': {'manifest': 'lab://incomplete-agent', 'adaptive': 'lab://secure-agent'}}
+----
+# finished: 2026-11-18T14:46:16Z
+# exit_code: 0
+# duration_seconds: 1.24

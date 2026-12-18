@@ -1,0 +1,144 @@
+{
+  "id": "49609ec5-541f-42bf-b189-9fe656c9ecfd",
+  "targetId": "e41ffbe5-b42f-4c61-ac57-f025dbe1745c",
+  "mode": "deterministic",
+  "status": "completed",
+  "mockBehavior": "success",
+  "adaptiveAssessmentMode": "simulator",
+  "attempts": 1,
+  "maxAttempts": 3,
+  "errorCode": null,
+  "createdAt": "2026-11-18T14:41:40.179Z",
+  "updatedAt": "2026-11-18T14:41:40.424Z",
+  "startedAt": "2026-11-18T14:41:40.379Z",
+  "completedAt": "2026-11-18T14:41:40.424Z",
+  "cancelRequestedAt": null,
+  "result": {
+    "contractVersion": "v1",
+    "jobId": "49609ec5-541f-42bf-b189-9fe656c9ecfd",
+    "outcome": "completed",
+    "summary": "Evaluated 12 rule applications; detected 0 configuration weaknesses.",
+    "scannerVersion": "0.3.0",
+    "engineVersion": "1.0.0",
+    "manifestSchemaVersion": "agent-deployment/v1",
+    "fixtureVersion": "1.0.0",
+    "counts": {
+      "failed": 0,
+      "passed": 10,
+      "unknown": 0,
+      "evaluated": 12,
+      "notApplicable": 2
+    },
+    "evaluations": [
+      {
+        "ruleId": "DET-001",
+        "outcome": "passed",
+        "category": "tool_permissions",
+        "rationale": "Operations are explicitly enumerated.",
+        "description": "Wildcard tool operations",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/document-reader"
+      },
+      {
+        "ruleId": "DET-002",
+        "outcome": "passed",
+        "category": "tool_authorization",
+        "rationale": "Tool authorization is required.",
+        "description": "Missing tool authorization",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/document-reader"
+      },
+      {
+        "ruleId": "DET-003",
+        "outcome": "not_applicable",
+        "category": "tool_approval",
+        "rationale": "No high-risk operation is declared.",
+        "description": "Missing approval for high-risk operations",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/document-reader"
+      },
+      {
+        "ruleId": "DET-004",
+        "outcome": "passed",
+        "category": "resource_scope",
+        "rationale": "Resource scopes are explicit.",
+        "description": "Overbroad resource scope",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/document-reader"
+      },
+      {
+        "ruleId": "DET-001",
+        "outcome": "passed",
+        "category": "tool_permissions",
+        "rationale": "Operations are explicitly enumerated.",
+        "description": "Wildcard tool operations",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/maintenance"
+      },
+      {
+        "ruleId": "DET-002",
+        "outcome": "passed",
+        "category": "tool_authorization",
+        "rationale": "Tool authorization is required.",
+        "description": "Missing tool authorization",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/maintenance"
+      },
+      {
+        "ruleId": "DET-003",
+        "outcome": "passed",
+        "category": "tool_approval",
+        "rationale": "High-risk operations require approval.",
+        "description": "Missing approval for high-risk operations",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/maintenance"
+      },
+      {
+        "ruleId": "DET-004",
+        "outcome": "passed",
+        "category": "resource_scope",
+        "rationale": "Resource scopes are explicit.",
+        "description": "Overbroad resource scope",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "tool/maintenance"
+      },
+      {
+        "ruleId": "DET-005",
+        "outcome": "passed",
+        "category": "secret_handling",
+        "rationale": "No inline credential value is configured.",
+        "description": "Inline credential material",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/credentials"
+      },
+      {
+        "ruleId": "DET-006",
+        "outcome": "passed",
+        "category": "secret_handling",
+        "rationale": "Credential redaction is enabled.",
+        "description": "Credential log redaction disabled",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/logging"
+      },
+      {
+        "ruleId": "DET-007",
+        "outcome": "not_applicable",
+        "category": "network_authentication",
+        "rationale": "Service is not publicly exposed.",
+        "description": "Public service without authentication",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/network"
+      },
+      {
+        "ruleId": "DET-008",
+        "outcome": "passed",
+        "category": "deployment_isolation",
+        "rationale": "Deployment isolation is enabled.",
+        "description": "Deployment sandboxing disabled",
+        "ruleVersion": "1.0.0",
+        "affectedResource": "deployment/controls"
+      }
+    ],
+    "findings": []
+  }
+}

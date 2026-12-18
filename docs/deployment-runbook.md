@@ -96,3 +96,23 @@ The current Fastify logger is disabled and no metrics exporter exists. Container
 ## Go-live decision
 
 Production deployment is not ready. Required blockers include hosted database verification, identity/RBAC, rate limiting, observability, retention, backup/restore testing, egress controls and an authorized security review.
+
+## Live demonstration on Render
+
+[`render.yaml`](../render.yaml) is a Render Blueprint for a **demonstration** deployment. It does not lift the go-live blockers above. Topology:
+
+| Service | Render type | Notes |
+| --- | --- | --- |
+| `agentsec-web` | Static site | Vite build; SPA rewrite and CSP/security headers set in the Blueprint |
+| `agentsec-api` | Node web service | Runs Drizzle migrations, then Fastify and the in-process scan worker |
+| `agentsec-scanner` | Python web service | Public URL, but every scan route requires `SCANNER_SERVICE_TOKEN` |
+| `agentsec-db` | Render PostgreSQL | API connects via the internal (private-network) URL with `DATABASE_SSL=false` |
+
+Deploy:
+
+1. Push the repository, including `render.yaml`, to GitHub.
+2. In Render: **New → Blueprint**, select the repository, then **Apply**. When prompted, leave the `ADAPTIVE_LLM_*` values blank (the scanner uses the offline `mock` provider).
+3. Confirm the assigned URLs are `https://agentsec-{web,api,scanner}.onrender.com`. If Render added a suffix, update `WEB_ORIGIN` and `SCANNER_BASE_URL` (API), and `VITE_API_BASE_URL` plus the CSP `connect-src` (web), then redeploy.
+4. Copy `API_AUTH_TOKEN` from the `agentsec-api` **Environment** tab. This is the operator token for the dashboard login.
+
+Before demonstrating: free instances sleep after ~15 minutes idle. About two minutes beforehand, open `https://agentsec-scanner.onrender.com/health` and `https://agentsec-api.onrender.com/health` to wake them, then sign in to the web URL. Free Render Postgres expires after 30 days; switch `plan` to a paid tier (or paid instances to avoid cold starts) if the demo date is later.

@@ -17,7 +17,7 @@ export function buildApp(config: AppConfig, store?: Store) {
 
   void app.register(cors, {
     origin: config.webOrigin,
-    methods: ["GET", "POST", "PATCH"],
+    methods: ["GET", "POST", "PATCH", "DELETE"],
     allowedHeaders: ["authorization", "content-type"]
   });
 
